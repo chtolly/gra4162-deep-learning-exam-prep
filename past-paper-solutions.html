@@ -2408,13 +2408,112 @@ Windows overlap because the stride is 1.</li>
 channel count.</li>
 </ol>
 <p><strong>Model answer (write this in the exam).</strong></p>
-<p><strong>(a) Convolution.</strong> Output size: <span class="math display">\[n_{\text{out}} = \frac{n + 2p - k}{s} + 1 =
-\frac{5 + 0 - 3}{1} + 1 = 3 \quad\Rightarrow\quad 3 \times
-3\]</span></p>
-<p>Each cell is <span class="math inline">\(C(i,j) = \sum_{l}\sum_{m}
-I(i+l, j+m)\,F(l, m)\)</span>. Written in full for the first cell
-(top-left <span class="math inline">\(3\times3\)</span> patch): <span class="math display">\[C_{11} = (1)(1) + (1)(0) + (0)(1) + (0)(0) +
-(1)(1) + (1)(1) + (0)(0) + (1)(1) + (1)(1) = 5\]</span></p>
+<p><strong>(a) Convolution.</strong></p>
+<p><strong>Step 1: how big is the answer?</strong> Use the output-size
+formula: <span class="math display">\[n_{\text{out}} = \frac{n + 2p -
+k}{s} + 1\]</span></p>
+<p>The letters, with this question’s values:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Means</th>
+<th>Where you find it</th>
+<th>Value here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(n\)</span></td>
+<td>size of the image (number of rows, which equals number of columns
+for a square image)</td>
+<td>count the rows of <span class="math inline">\(I\)</span></td>
+<td><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(k\)</span></td>
+<td>size of the filter</td>
+<td>count the rows of <span class="math inline">\(F\)</span></td>
+<td><span class="math inline">\(3\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(p\)</span></td>
+<td>padding: how many rows/columns of zeros are added around the
+image</td>
+<td>question says “no padding”</td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(s\)</span></td>
+<td>stride: how many steps the filter moves each time</td>
+<td>question says “stride <span class="math inline">\(s =
+1\)</span>”</td>
+<td><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Plug in: <span class="math display">\[n_{\text{out}} = \frac{5 + 2(0)
+- 3}{1} + 1 = \frac{2}{1} + 1 = 3 \quad\Rightarrow\quad \text{the answer
+is a } 3 \times 3 \text{ grid}\]</span></p>
+<p>(Sanity check without the formula: a 3-wide filter on a 5-wide image
+can sit at columns 1–3, 2–4 or 3–5. That is 3 positions across, and
+likewise 3 down.)</p>
+<p><strong>Step 2: compute each cell.</strong> Put the filter on top of
+a <span class="math inline">\(3\times3\)</span> patch of the image,
+multiply each pair of numbers that sit on top of each other, and add the
+9 products.</p>
+<p>Top-left cell <span class="math inline">\(C_{11}\)</span>: the patch
+is rows 1–3, columns 1–3 of <span class="math inline">\(I\)</span>:
+<span class="math display">\[\text{patch} = \begin{bmatrix} 1 &amp; 0
+&amp; 1\\ 0 &amp; 1 &amp; 1\\ 0 &amp; 1 &amp; 1 \end{bmatrix}, \qquad F
+= \begin{bmatrix} 1 &amp; 1 &amp; 0\\ 0 &amp; 1 &amp; 1\\ 0 &amp; 1
+&amp; 1 \end{bmatrix}\]</span></p>
+<p>Multiply position by position, written as (patch number)(filter
+number):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>column 1</th>
+<th>column 2</th>
+<th>column 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>row 1</td>
+<td><span class="math inline">\((1)(1) = 1\)</span></td>
+<td><span class="math inline">\((0)(1) = 0\)</span></td>
+<td><span class="math inline">\((1)(0) = 0\)</span></td>
+</tr>
+<tr>
+<td>row 2</td>
+<td><span class="math inline">\((0)(0) = 0\)</span></td>
+<td><span class="math inline">\((1)(1) = 1\)</span></td>
+<td><span class="math inline">\((1)(1) = 1\)</span></td>
+</tr>
+<tr>
+<td>row 3</td>
+<td><span class="math inline">\((0)(0) = 0\)</span></td>
+<td><span class="math inline">\((1)(1) = 1\)</span></td>
+<td><span class="math inline">\((1)(1) = 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Add all 9: <span class="math inline">\(1 + 0 + 0 + 0 + 1 + 1 + 0 + 1
++ 1 = 5\)</span>, so <span class="math inline">\(C_{11} =
+5\)</span>.</p>
+<p>Then slide the filter one column right (stride 1) for <span class="math inline">\(C_{12}\)</span>, again for <span class="math inline">\(C_{13}\)</span>, then one row down and start from
+the left for <span class="math inline">\(C_{21}\)</span>, and so on.</p>
+<p>(The formal version of the same thing is <span class="math inline">\(C(i,j) = \sum_{l}\sum_{m} I(i+l, j+m)\,F(l,
+m)\)</span>: “sum over every filter position of pixel times filter
+value”. You don’t need to write it if you show the multiplications.)</p>
 <p>For the other cells only the six pixels under the filter’s 1s count
 (listed row by row: top row positions 1–2, middle row positions 2–3,
 bottom row positions 2–3 of the patch):</p>
@@ -2488,7 +2587,9 @@ bottom row positions 2–3 of the patch):</p>
 &amp; 2\\ 4 &amp; 5 &amp; 3\\ 3 &amp; 5 &amp; 4
 \end{bmatrix}}\]</span></p>
 <p><strong>(b) Max pooling, <span class="math inline">\(m = 2\)</span>,
-<span class="math inline">\(s = 1\)</span>.</strong> Output size <span class="math inline">\(\frac{3 - 2}{1} + 1 = 2\)</span>, so <span class="math inline">\(2 \times 2\)</span>. Windows (overlapping):</p>
+<span class="math inline">\(s = 1\)</span>.</strong> Same size formula,
+now with <span class="math inline">\(n = 3\)</span> (the <span class="math inline">\(3\times3\)</span> result from (a)), <span class="math inline">\(k = m = 2\)</span> (the pooling window is <span class="math inline">\(2\times2\)</span>), <span class="math inline">\(p
+= 0\)</span>, <span class="math inline">\(s = 1\)</span>: <span class="math inline">\(\frac{3 + 0 - 2}{1} + 1 = 2\)</span>, so <span class="math inline">\(2 \times 2\)</span>. Windows (overlapping):</p>
 <table>
 <thead>
 <tr>
@@ -4448,8 +4549,12 @@ unchanged.</li>
 </ol>
 <p><strong>Model answer (write this in the exam).</strong></p>
 <p><strong>(a) Convolution.</strong> Output size: <span class="math display">\[n_{\text{out}} = \frac{n + 2p - k}{s} + 1 =
-\frac{4 + 0 - 2}{1} + 1 = 3 \quad\Rightarrow\quad 3 \times
-3\]</span></p>
+\frac{4 + 0 - 2}{1} + 1 = 3 \quad\Rightarrow\quad 3 \times 3\]</span>
+where <span class="math inline">\(n = 4\)</span> (the image has 4 rows),
+<span class="math inline">\(k = 2\)</span> (the filter has 2 rows),
+<span class="math inline">\(p = 0\)</span> (no padding: no zeros added
+around the image), <span class="math inline">\(s = 1\)</span> (stride:
+the filter moves 1 step at a time).</p>
 <p>Each cell is <span class="math inline">\(C(i,j) = (-2)\,I_{i,j} +
 (0)\,I_{i,j+1} + (4)\,I_{i+1,j} + (6)\,I_{i+1,j+1}\)</span>:</p>
 <table>
@@ -6334,9 +6439,21 @@ output size is its number of units.</li>
 <p><strong>The one formula you need:</strong></p>
 <p><span class="math display">\[n_{\text{out}}=\left\lfloor\frac{n_{\text{in}}+2p-k}{s}\right\rfloor+1\]</span></p>
 <ul>
-<li>Conv layer: output depth = number of filters.</li>
-<li>Pool layer: output depth = input depth.</li>
-<li>Flatten: <span class="math inline">\(h\cdot w\cdot d\)</span>.</li>
+<li><p><span class="math inline">\(n_{\text{in}}\)</span> = height (or
+width) of what goes into the layer.</p></li>
+<li><p><span class="math inline">\(k\)</span> = filter size (or pooling
+window size).</p></li>
+<li><p><span class="math inline">\(p\)</span> = padding: zeros added on
+<strong>each</strong> side (“same” padding keeps the size; “valid” or no
+padding means <span class="math inline">\(p = 0\)</span>).</p></li>
+<li><p><span class="math inline">\(s\)</span> = stride: how many steps
+the filter moves each time.</p></li>
+<li><p><span class="math inline">\(\lfloor\ \rfloor\)</span> = round
+<strong>down</strong> to a whole number.</p></li>
+<li><p>Conv layer: output depth = number of filters.</p></li>
+<li><p>Pool layer: output depth = input depth.</p></li>
+<li><p>Flatten: <span class="math inline">\(h\cdot w\cdot
+d\)</span>.</p></li>
 </ul>
 <p><strong>Model answer (write this in the exam).</strong></p>
 <table style="width:99%;">
