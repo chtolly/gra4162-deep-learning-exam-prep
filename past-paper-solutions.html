@@ -2178,16 +2178,64 @@ J &amp;= -y\ln\hat y - (1 - y)\ln(1 - \hat y)\\
 y\)</span>, so by the chain rule: <span class="math display">\[\frac{\partial J}{\partial w_6} = \frac{\partial
 J}{\partial \hat y}\cdot\frac{\partial \hat y}{\partial
 a}\cdot\frac{\partial a}{\partial w_6}\]</span></p>
-<p>Factor 1 (derivative of the loss): <span class="math display">\[\frac{\partial J}{\partial \hat y} =
--\frac{y}{\hat y} + \frac{1 - y}{1 - \hat y} = -\frac{1}{0.8808} + 0 =
--1.1353\]</span></p>
-<p>Factor 2 (derivative of the sigmoid, <span class="math inline">\(\sigma&#39;(a) = \sigma(a)(1 -
-\sigma(a))\)</span>): <span class="math display">\[\frac{\partial \hat
-y}{\partial a} = \hat y(1 - \hat y) = 0.8808 \times 0.1192 =
-0.1050\]</span></p>
-<p>Factor 3 (derivative of <span class="math inline">\(a = w_5h_1 +
-w_6h_2 + b\)</span> with respect to <span class="math inline">\(w_6\)</span>): <span class="math display">\[\frac{\partial a}{\partial w_6} = h_2 =
-3\]</span></p>
+<p><strong>Factor 1: <span class="math inline">\(\dfrac{\partial
+J}{\partial \hat y}\)</span> (how the loss changes when <span class="math inline">\(\hat y\)</span> changes).</strong></p>
+<ul>
+<li>Start from the loss and put in <span class="math inline">\(y =
+1\)</span> <strong>first</strong>. The second term is multiplied by
+<span class="math inline">\((1 - 1) = 0\)</span>, so it disappears:
+<span class="math display">\[J = -(1)\ln\hat y - (0)\ln(1 - \hat y) =
+-\ln\hat y\]</span></li>
+<li>Use the rule “the derivative of <span class="math inline">\(\ln
+z\)</span> is <span class="math inline">\(\dfrac{1}{z}\)</span>”: <span class="math display">\[\frac{\partial J}{\partial \hat y} =
+-\frac{1}{\hat y}\]</span></li>
+<li>Put in <span class="math inline">\(\hat y = 0.8808\)</span> from
+part (a): <span class="math display">\[\frac{\partial J}{\partial \hat
+y} = -\frac{1}{0.8808} = -1.1353\]</span></li>
+</ul>
+<p>(Without putting <span class="math inline">\(y = 1\)</span> in first
+you get the general form <span class="math inline">\(-\frac{y}{\hat y} +
+\frac{1 - y}{1 - \hat y}\)</span>. With <span class="math inline">\(y =
+1\)</span> the second fraction is <span class="math inline">\(\frac{0}{0.1192} = 0\)</span>, which gives the
+same <span class="math inline">\(-1.1353\)</span>.)</p>
+<p><strong>Factor 2: <span class="math inline">\(\dfrac{\partial \hat
+y}{\partial a}\)</span> (how the sigmoid output changes when its input
+<span class="math inline">\(a\)</span> changes).</strong></p>
+<ul>
+<li>Rule to memorise: the derivative of the sigmoid is <strong>“output
+times (1 minus output)”</strong>: <span class="math display">\[\sigma&#39;(a) = \sigma(a)\,\bigl(1 -
+\sigma(a)\bigr)\]</span></li>
+<li>Here the sigmoid output is <span class="math inline">\(\sigma(a) =
+\hat y = 0.8808\)</span>, so:
+<ul>
+<li>output <span class="math inline">\(= 0.8808\)</span></li>
+<li><span class="math inline">\(1 -\)</span> output <span class="math inline">\(= 1 - 0.8808 = 0.1192\)</span></li>
+</ul></li>
+<li>Multiply them: <span class="math display">\[\frac{\partial \hat
+y}{\partial a} = 0.8808 \times 0.1192 = 0.1050\]</span></li>
+</ul>
+<p>Where the rule comes from (you don’t need to derive it in the exam,
+just use it). Write <span class="math inline">\(\sigma(a) = (1 +
+e^{-a})^{-1}\)</span> and differentiate with the chain rule: <span class="math display">\[\sigma&#39;(a) = -1\cdot(1 +
+e^{-a})^{-2}\cdot(-e^{-a}) = \frac{e^{-a}}{(1 + e^{-a})^2} =
+\underbrace{\frac{1}{1 +
+e^{-a}}}_{\sigma(a)}\cdot\underbrace{\frac{e^{-a}}{1 + e^{-a}}}_{1 -
+\sigma(a)}\]</span> Check with the numbers: <span class="math inline">\(e^{-2} = 0.1353\)</span>, so <span class="math inline">\(\dfrac{0.1353}{(1.1353)^2} =
+\dfrac{0.1353}{1.2889} = 0.1050\)</span>. Same answer. <em>(I could not
+find this derivative written out in the course slides. It is standard
+calculus. The course does set “show that <span class="math inline">\(\partial J/\partial a = \hat y - y\)</span>” as
+homework in Cost-functions.pdf, and that result relies on it.)</em></p>
+<p><strong>Factor 3: <span class="math inline">\(\dfrac{\partial
+a}{\partial w_6}\)</span> (how <span class="math inline">\(a\)</span>
+changes when <span class="math inline">\(w_6\)</span>
+changes).</strong></p>
+<ul>
+<li><span class="math inline">\(a = w_5h_1 + w_6h_2 + b\)</span>. Only
+one term contains <span class="math inline">\(w_6\)</span>, namely <span class="math inline">\(w_6h_2\)</span>. Its derivative with respect to
+<span class="math inline">\(w_6\)</span> is <span class="math inline">\(h_2\)</span>; the other terms don’t change and
+give 0: <span class="math display">\[\frac{\partial a}{\partial w_6} =
+h_2 = 3\]</span></li>
+</ul>
 <p>Multiply: <span class="math display">\[\frac{\partial J}{\partial
 w_6} = (-1.1353)(0.1050)(3) = (-0.1192)(3) = -0.3576\]</span> <span class="math display">\[\boxed{\dfrac{\partial J}{\partial w_6} =
 -0.3576}\]</span></p>
@@ -4224,12 +4272,23 @@ J &amp;= \tfrac12(\hat y - y)^2 = \tfrac12(0.7566 - 1)^2 =
 <p><strong>(c) Backpropagation for <span class="math inline">\(w_6\)</span>.</strong> <span class="math inline">\(J\)</span> depends on <span class="math inline">\(w_6\)</span> through <span class="math inline">\(\hat y = a = w_5h_1 + w_6h_2 + b\)</span>: <span class="math display">\[\frac{\partial J}{\partial w_6} = \frac{\partial
 J}{\partial \hat y}\cdot\frac{\partial \hat y}{\partial
 a}\cdot\frac{\partial a}{\partial w_6}\]</span></p>
-<p>Factor 1: <span class="math inline">\(\dfrac{\partial J}{\partial
-\hat y} = \hat y - y = 0.7566 - 1 = -0.2434\)</span></p>
-<p>Factor 2 (linear output, derivative of the identity): <span class="math inline">\(\dfrac{\partial \hat y}{\partial a} =
-1\)</span></p>
-<p>Factor 3: <span class="math inline">\(\dfrac{\partial a}{\partial
-w_6} = h_2 = 0.9951\)</span></p>
+<p><strong>Factor 1: <span class="math inline">\(\dfrac{\partial
+J}{\partial \hat y}\)</span>.</strong> The loss is <span class="math inline">\(J = \tfrac12(\hat y - y)^2\)</span>. Use “bring
+the power down, then multiply by the derivative of the inside”. The
+power 2 cancels the <span class="math inline">\(\tfrac12\)</span>, and
+the derivative of <span class="math inline">\((\hat y - y)\)</span> with
+respect to <span class="math inline">\(\hat y\)</span> is 1: <span class="math display">\[\frac{\partial J}{\partial \hat y} =
+\tfrac12\cdot 2(\hat y - y)\cdot 1 = \hat y - y = 0.7566 - 1 =
+-0.2434\]</span></p>
+<p><strong>Factor 2: <span class="math inline">\(\dfrac{\partial \hat
+y}{\partial a}\)</span>.</strong> The output is linear: <span class="math inline">\(\hat y = a\)</span>, with no activation function.
+The derivative of <span class="math inline">\(a\)</span> with respect to
+itself is 1: <span class="math display">\[\frac{\partial \hat
+y}{\partial a} = 1\]</span></p>
+<p><strong>Factor 3: <span class="math inline">\(\dfrac{\partial
+a}{\partial w_6}\)</span>.</strong> In <span class="math inline">\(a =
+w_5h_1 + w_6h_2 + b\)</span>, only the term <span class="math inline">\(w_6h_2\)</span> contains <span class="math inline">\(w_6\)</span>, and its derivative is <span class="math inline">\(h_2\)</span>: <span class="math display">\[\frac{\partial a}{\partial w_6} = h_2 =
+0.9951\]</span></p>
 <p>Multiply: <span class="math display">\[\frac{\partial J}{\partial
 w_6} = (-0.2434)(1)(0.9951) = -0.2421\]</span> <span class="math display">\[\boxed{\dfrac{\partial J}{\partial w_6} =
 -0.2421}\]</span></p>
