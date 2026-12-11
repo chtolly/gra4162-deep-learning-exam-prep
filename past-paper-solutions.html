@@ -1816,145 +1816,145 @@ refresher.pdf p.2–3.</em></p>
 <p><strong>Question.</strong> List and discuss at least two key factors
 that contributed to increased use of deep learning in the last
 decades.</p>
-<p><strong>What it’s really testing.</strong> You can name the drivers
-of the deep-learning boom <strong>and</strong> explain <em>how</em> each
-one helped, with an example. “List and discuss” means a bare list loses
-most points. Course topic: Week 1, Introduction (history).</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
+<p><strong>In one sentence:</strong> Why did deep learning suddenly take
+off in the last 20 years, and how did each reason help?</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Think of baking bread in a big bakery.</p>
 <ul>
-<li><strong>Deep learning</strong>: machine learning with neural
-networks that have many layers. The network finds its own useful
-patterns in the data (“representation learning”), instead of a human
-picking them by hand.</li>
-<li><strong>Labelled data</strong>: examples that come with the right
-answer, like a photo plus the word “cat”.</li>
-<li><strong>ImageNet</strong>: a huge free collection of labelled photos
-(over 14 million). People use it to train image models and to compare
-them.</li>
-<li><strong>GPU (graphics processing unit)</strong>: a chip first made
-for video games. It can do thousands of small multiplications at the
-same time, which is exactly the kind of work a neural network
-needs.</li>
-<li><strong>Algorithm / architecture</strong>: the recipe for how the
-network is built and trained. Examples: CNNs for images, ReLU
-activations, dropout.</li>
-<li><strong>ReLU</strong>: a simple activation rule: keep the number if
-it is positive, otherwise output 0. For big inputs it keeps growing
-instead of flattening out, so the learning signal stays useful.</li>
-<li><strong>Vanishing gradient</strong>: the learning signal gets weaker
-and weaker as it travels back through many layers, until it is almost
-zero. Then the first layers stop learning. Like a message whispered down
-a long line of people until nothing is left.</li>
-<li><strong>Open-source software / framework</strong>: free code
-libraries (TensorFlow, PyTorch) that let anyone build a network in a few
-lines.</li>
-<li><strong>Pretrained model</strong>: a network someone already trained
-on a big dataset, which others can download and reuse. <strong>Transfer
-learning</strong>: reusing such a model for a new task instead of
-starting from zero.</li>
-<li><strong>Optimiser</strong> (e.g. Adam): the rule that decides how to
-adjust the weights during training. <strong>Initialisation</strong>: the
-starting values of the weights before training begins.</li>
+<li>The bread recipe has been known for a long time.</li>
+<li>But you can only bake lots of good bread with four things.</li>
+<li>You need lots of flour, big fast ovens, better baking tricks, and
+free recipe books with ready-made dough.</li>
 </ul>
-</div>
+<p>Deep learning is the same. The recipe is old. The boom came when the
+flour (data), ovens (computers), tricks (algorithms) and recipe books
+(software) all arrived together.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>Opening (set the scene)</strong></p>
+<p><strong>Opening: set the scene</strong></p>
 <ul>
-<li><strong>Deep learning = many-layer networks that learn their own
-features.</strong> Say this in one sentence first, so the reader knows
-what you are talking about.</li>
-<li><strong>The ideas are old, the boom is new.</strong> Neural networks
-and backpropagation already existed in the 1980s. Deep networks only
-took off around 2006–2012, because several things changed at once. The
-big turning point: <strong>AlexNet won the ImageNet competition in
-2012</strong>.</li>
+<li><strong>Deep learning</strong> = machine learning with networks that
+have many layers. The network finds its own useful patterns in the data.
+A human does not have to pick them by hand.</li>
+<li><strong>Representation learning</strong> = that “finds its own
+patterns” idea. Say this in one sentence first, so the reader knows the
+topic.</li>
+<li><strong>Old ideas, new boom</strong> = neural networks and
+backpropagation already existed in the 1980s. Deep networks only took
+off around 2006 to 2012. Several things changed at once. The recipe was
+old; the bakery was new.</li>
+<li><strong>AlexNet</strong> = a deep network that won the ImageNet
+competition in 2012. This win was the big turning point.</li>
 </ul>
-<p><strong>Factor 1: More and better data</strong></p>
+<p><strong>Factor 1: More and better data (the flour)</strong></p>
 <ul>
-<li><strong>Deep networks have huge numbers of parameters.</strong>
-AlexNet has about 60 million. With few examples, a model this big just
-memorises them (<strong>overfitting</strong>). So it needs a very large
-dataset.</li>
-<li><strong>Digitisation created that data.</strong> The internet,
-smartphones and sensors produce huge amounts of data every day.</li>
-<li><strong>Example: ImageNet.</strong> Over 14 million labelled images
-made it possible to train deep image classifiers. AlexNet’s 2012 win on
-ImageNet started the boom.</li>
+<li><strong>Parameters (weights)</strong> = the little dials a network
+tunes while it learns. Deep networks have huge numbers of them. AlexNet
+has about 60 million.</li>
+<li><strong>Overfitting</strong> = learning the examples by heart
+instead of the real pattern. With few examples, a model this big just
+memorises them. So it needs a very large dataset. A huge bakery needs a
+lot of flour.</li>
+<li><strong>Digitisation</strong> = more and more of life is stored on
+computers. The internet, smartphones and sensors make huge amounts of
+data every day.</li>
+<li><strong>Labelled data</strong> = examples that come with the right
+answer. For example, a photo plus the word “cat”.</li>
+<li><strong>ImageNet</strong> = a huge free collection of over 14
+million labelled photos. It made it possible to train deep image models.
+AlexNet’s 2012 win on ImageNet started the boom.</li>
 </ul>
-<p><strong>Factor 2: More computing power</strong></p>
+<p><strong>Factor 2: More computing power (the ovens)</strong></p>
 <ul>
-<li><strong>Training = millions of matrix multiplications, repeated many
-times.</strong> Each pass over the data (an <strong>epoch</strong>)
-needs this work again and again.</li>
-<li><strong>GPUs do this work in parallel.</strong> Many small sums at
-the same time, instead of one after another. Like 1,000 cashiers instead
-of one.</li>
-<li><strong>Distributed computing</strong> spreads training over many
-machines. Together, these made training deep networks on large datasets
-practical.</li>
+<li><strong>Matrix multiplications</strong> = multiplying big grids of
+numbers together. Training needs millions of them.</li>
+<li><strong>Epoch</strong> = one full pass over all the training data.
+Training repeats many epochs, so this work is done again and again.</li>
+<li><strong>GPU (graphics processing unit)</strong> = a chip first made
+for video games. It does thousands of small sums at the same time. Like
+1,000 cashiers instead of one. This “at the same time” is called working
+in parallel.</li>
+<li><strong>Distributed computing</strong> = spreading training over
+many machines. Many ovens baking at once.</li>
+<li><strong>Why it helped</strong> = together, GPUs and many machines
+made training deep networks on big datasets practical.</li>
 </ul>
-<p><strong>Factor 3: Better algorithms and architectures</strong></p>
+<p><strong>Factor 3: Better algorithms and architectures (the baking
+tricks)</strong></p>
 <ul>
-<li><strong>Better activation functions (ReLU)</strong> reduce the
-<strong>vanishing-gradient</strong> problem that made deep sigmoid
-networks so hard to train.</li>
-<li><strong>Better training tricks</strong>: better
-<strong>initialisation</strong>, better <strong>optimisers</strong>
-(e.g. Adam) and <strong>regularisation</strong> (e.g. dropout) made deep
-networks train reliably.</li>
-<li><strong>Specialised architectures</strong> use the structure of the
-data: <strong>CNNs</strong> for images, <strong>RNNs/LSTMs</strong> for
-sequences, <strong>transformers</strong> for language.</li>
+<li><strong>Algorithm / architecture</strong> = the recipe for how the
+network is built and trained.</li>
+<li><strong>Vanishing gradient</strong> = the learning signal fades as
+it travels back through many layers. In the end the first layers stop
+learning. Like a message whispered down a long line until nothing is
+left.</li>
+<li><strong>ReLU</strong> = a simple activation rule. Keep the number if
+it is positive, otherwise give 0. For big inputs it keeps growing
+instead of flattening out. So the learning signal stays useful.</li>
+<li><strong>Why ReLU mattered</strong> = it reduces the
+vanishing-gradient problem. That problem made deep networks with the
+older sigmoid rule very hard to train.</li>
+<li><strong>Better initialisation</strong> = better starting values for
+the weights before training begins.</li>
+<li><strong>Better optimisers (for example Adam)</strong> = better rules
+for how to adjust the weights during training.</li>
+<li><strong>Regularisation (for example dropout)</strong> = tricks that
+stop the network from memorising. Together with the two above, these
+made deep networks train reliably.</li>
+<li><strong>Specialised architectures</strong> = network designs built
+to fit the shape of the data. <strong>CNNs</strong> for images.
+<strong>RNNs and LSTMs</strong> for sequences, like text or time series.
+<strong>Transformers</strong> for language.</li>
 </ul>
-<p><strong>Factor 4: Better software</strong></p>
+<p><strong>Factor 4: Better software (the free recipe
+books)</strong></p>
 <ul>
-<li><strong>Open-source frameworks</strong> like
-<strong>TensorFlow</strong> and <strong>PyTorch</strong> let researchers
-and companies build deep models in a few lines of code.</li>
-<li><strong>Free pretrained models</strong> can be downloaded and reused
-through <strong>transfer learning</strong>, so you do not have to train
-from scratch.</li>
+<li><strong>Open-source frameworks</strong> = free code libraries, like
+<strong>TensorFlow</strong> and <strong>PyTorch</strong>. Anyone can
+build a deep network in a few lines of code.</li>
+<li><strong>Pretrained model</strong> = a network someone already
+trained on a big dataset. Others can download it for free. Like buying
+ready-made dough.</li>
+<li><strong>Transfer learning</strong> = reusing such a model for a new
+task. You do not have to train from scratch.</li>
 </ul>
-<p><strong>Wrap-up (judgement)</strong></p>
+<p><strong>Wrap-up: your own judgement</strong></p>
 <ul>
-<li><strong>The factors reinforce each other.</strong> More data only
-helps if you have the compute to process it. Better algorithms make that
-compute go further.</li>
-<li><strong>A limitation.</strong> Because deep learning depends so much
-on data and compute, it is expensive and uses a lot of energy. The
+<li><strong>They reinforce each other</strong> = each factor makes the
+others more useful. More data only helps if you have the computers to
+process it. Better algorithms make that computing power go further.
+Flour is useless without an oven.</li>
+<li><strong>A limitation</strong> = deep learning depends heavily on
+data and computing. So it is expensive and uses a lot of energy. The
 course lists this among today’s challenges.</li>
+<li><strong>Go beyond two factors</strong> = the question asks for two.
+Giving all four, each with a “why” and an example, is stronger.</li>
+<li><strong>Why the wrap-up pays</strong> = linking the factors and
+ending with a limitation shows “independent thinking”. That is what BI’s
+A grade asks for. It costs little extra time.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Short context: what deep learning is, old ideas but boom after
-2006–2012.</li>
-<li>At least two factors named; ideally all four: data, compute,
+<li>Short context: what deep learning is; old ideas, but the boom came
+after 2006 to 2012.</li>
+<li>At least two factors named; ideally all four: data, computing,
 algorithms, software (≈2 pts).</li>
-<li>For each factor, <em>why</em> it helps deep networks specifically
-(many parameters need lots of data; GPUs do parallel matrix maths) (≈2 +
-2 pts).</li>
-<li>Concrete examples: ImageNet, AlexNet 2012, GPUs, ReLU,
-TensorFlow/PyTorch (≈2 pts).</li>
-<li>Synthesis and limitation: factors reinforce each other; expensive
-and energy-hungry (≈2 pts).</li>
+<li>For each factor, why it helps deep networks in particular. Many
+weights need lots of data. GPUs do the big number-grid sums in parallel
+(≈2 + 2 pts).</li>
+<li>Concrete examples: ImageNet, AlexNet 2012, GPUs, ReLU, TensorFlow
+and PyTorch (≈2 pts).</li>
+<li>Link and limitation: the factors reinforce each other; deep learning
+is expensive and energy-hungry (≈2 pts).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
-<ul>
-<li>The question asks for two factors; giving four, each with a “why”
-and an example, is stronger.</li>
-<li>Linking them (“they reinforce each other”) and ending with a
-limitation shows the “independent thinking” BI’s A-description asks for,
-at little extra time cost.</li>
-</ul>
 <p><strong>Common traps</strong></p>
 <ul>
-<li>Listing factors in one line each without saying <em>why</em> they
-matter for deep networks.</li>
-<li>Only writing “computers got faster”. Say the specific link: GPUs do
-the parallel matrix maths deep networks need.</li>
-<li>Writing fewer than 3 sentences (the Spring 2024 paper explicitly
-requires at least 3).</li>
+<li>Listing the factors in one line each, without saying why they matter
+for deep networks. “List and discuss” means a bare list loses most
+points.</li>
+<li>Only writing “computers got faster”. Say the exact link: GPUs do the
+parallel number-grid sums that deep networks need.</li>
+<li>Writing fewer than 3 sentences. The Spring 2024 paper clearly asks
+for at least 3.</li>
 </ul>
 <p><em>Source: introduction-DL.pdf p.23–28, p.30, p.42, p.44;
 convolutional.pdf p.67; Lab6-1.ipynb (ImageNet description);
@@ -2127,146 +2127,145 @@ Open Question 3(a): Interpreting Shapley values</h2>
 <p><strong>Official solution:</strong> none provided.</p>
 <p><strong>Question.</strong> (a) Interpret the Shapley values as used
 in the corresponding eXplainable AI method.</p>
-<p><strong>What it’s really testing.</strong> What a Shapley value
-<em>means</em> for one prediction: a fair share of “prediction minus
-average prediction” given to each feature. Course topic: Week 11 (XAI
-part 1, Shapley values/SHAP) and Week 12 (guest lecture recap).</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
+<p><strong>In one sentence:</strong> What does a Shapley value tell you
+about one single prediction?</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Think of a football team that wins prize money.</p>
 <ul>
-<li><strong>XAI (explainable AI)</strong>: methods that make an AI
-model’s decisions understandable to people.</li>
-<li><strong>Black-box model</strong>: a model (like a deep network) too
-complex to read from the inside.</li>
-<li><strong>Feature</strong>: one input to the model, e.g. an
-apartment’s floor area.</li>
-<li><strong>Cooperative game (game theory)</strong>: players work
-together and win a total prize. The question is how to split the prize
-fairly.</li>
-<li><strong>Coalition</strong>: a group of players working
-together.</li>
-<li><strong>Shapley value</strong>: one player’s fair share of the
-prize. It is the player’s <strong>average extra contribution</strong>
-when it joins every possible group of the other players. Like judging a
-footballer by how much better the team does with them, averaged over
-every possible line-up.</li>
-<li><strong>SHAP</strong>: Shapley values used to explain one ML
-prediction. The “players” are the feature values; the “prize” is the
-prediction.</li>
-<li><strong>Baseline / average prediction</strong>: the model’s average
-output over the whole dataset, written <span class="math inline">\(\mathbb{E}[\hat f(X)]\)</span>.</li>
-<li><strong>Local explanation</strong>: explains one single prediction,
-not the whole model.</li>
-<li><strong>Model-agnostic</strong>: works with any model, because it
-only needs the model’s predictions.</li>
-<li><strong>Symbols in the Shapley formula</strong>: <span class="math inline">\(\phi_j\)</span> = the Shapley value of feature
-<span class="math inline">\(j\)</span>; <span class="math inline">\(n\)</span> = number of features; <span class="math inline">\(N\)</span> = the set of all features; <span class="math inline">\(S\)</span> = a group of features that does not
-include <span class="math inline">\(j\)</span>; <span class="math inline">\(|S|\)</span> = how many features are in that
-group; <span class="math inline">\(!\)</span> = factorial (<span class="math inline">\(3! = 3 \cdot 2 \cdot 1 = 6\)</span>); <span class="math inline">\(v(S)\)</span> = the expected prediction when only
-the features in <span class="math inline">\(S\)</span> are known. So
-<span class="math inline">\(v(S \cup \{j\}) - v(S)\)</span> = how much
-the prediction changes when feature <span class="math inline">\(j\)</span> joins group <span class="math inline">\(S\)</span>.</li>
-<li><strong>Efficiency, symmetry, dummy, additivity</strong>: the four
-“fairness” rules. Efficiency: the shares add up to the total. Symmetry:
-two features that contribute the same get the same share. Dummy: a
-feature that never changes the prediction gets 0. Additivity: if the
-model is a sum of two models, the shares add up too.</li>
-<li><strong>Monte Carlo / sampling</strong>: estimating something by
-trying random cases instead of all of them.</li>
+<li>How do you split the prize fairly between the players?</li>
+<li>You check how much better the team does when each player joins.</li>
+<li>You do this for every possible line-up, and take the average.</li>
 </ul>
-</div>
+<p>That average is the player’s fair share. In SHAP, the “players” are
+the inputs of one prediction. The “prize” is how far this prediction is
+from the usual prediction.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>Where the idea comes from</strong></p>
+<p><strong>Part 1: Where the idea comes from</strong></p>
 <ul>
-<li><strong>Cooperative game theory.</strong> Shapley values split a
-team’s total prize fairly, according to what each player
-contributed.</li>
-<li><strong>In SHAP, the “game” is one prediction.</strong> The
-<strong>players</strong> are this instance’s <strong>feature
-values</strong>. The <strong>prize</strong> to split is <strong>this
-prediction minus the average prediction</strong>, written <span class="math inline">\(\hat f(\mathbf{x}) - \mathbb{E}[\hat
-f(X)]\)</span>.</li>
+<li><strong>XAI (explainable AI)</strong> = methods that make an AI
+model’s decisions understandable to people.</li>
+<li><strong>Black-box model</strong> = a model, like a deep network, too
+complex to read from the inside. XAI tries to explain it from the
+outside.</li>
+<li><strong>Cooperative game (game theory)</strong> = players work
+together and win a total prize. The question is how to split it fairly.
+That’s the football team.</li>
+<li><strong>Shapley value</strong> = one player’s fair share of the
+prize. It’s the player’s average extra help, over every possible group
+of teammates.</li>
+<li><strong>SHAP</strong> = Shapley values used to explain one
+machine-learning prediction.</li>
+<li><strong>Feature</strong> = one input to the model. For example, an
+apartment’s floor area.</li>
+<li><strong>Players</strong> = this one case’s <strong>feature
+values</strong>. For example, “area is 50 m²”.</li>
+<li><strong>Prize</strong> = <strong>this prediction minus the average
+prediction</strong>. That gap is what gets split among the
+features.</li>
+<li><strong>Average prediction (baseline)</strong> = the model’s average
+answer over the whole dataset. It’s the starting point, not zero.</li>
 </ul>
-<p><strong>What one Shapley value means (the core)</strong></p>
+<p><strong>Part 2: What one Shapley value means (the core)</strong></p>
 <ul>
-<li><strong>The key sentence to write:</strong> given the current
+<li><strong>The key sentence to write</strong> = given the current
 feature values, the Shapley value of a feature is <strong>the
 contribution of that feature value to the difference between the actual
 prediction and the mean prediction</strong>.</li>
-<li><strong>It is an average over all groups (coalitions).</strong> Look
-at every possible group of the other features. Each time, ask: how much
-does the prediction change when this feature joins? Then take a weighted
-average.</li>
-<li><strong>Guest lecture wording:</strong> the prediction change caused
-by observing <span class="math inline">\(x_j\)</span>, averaged over
-whether the other features were observed or not.</li>
-<li><strong>The formula (optional, but shows exactly what is
-averaged):</strong> <span class="math display">\[\phi_j = \sum_{S
-\subseteq N \setminus \{j\}} \frac{|S|!\,(n - |S| - 1)!}{n!}\,\big(v(S
-\cup \{j\}) - v(S)\big)\]</span> In words: go through every group <span class="math inline">\(S\)</span> of the other features; in each, measure
-the change in expected prediction when feature <span class="math inline">\(j\)</span> joins; the fraction in front is the
-weight for that group; add it all up.</li>
+<li><strong>Coalition</strong> = a group of players working together.
+Here, a group of the other features.</li>
+<li><strong>Average over all coalitions</strong> = look at every
+possible group of the other features. Each time, ask: how much does the
+prediction change when this feature joins? Then take a weighted average.
+Like testing a player in every possible line-up.</li>
+<li><strong>Guest lecture wording</strong> = the change in prediction
+caused by knowing this feature’s value. It’s averaged over whether the
+other features were known or not.</li>
+<li><strong>The formula</strong> = not strictly needed for “interpret”.
+But writing it shows exactly what is averaged. See “more formally”
+below.</li>
 </ul>
-<p><strong>How to read the numbers</strong></p>
+<p><strong>Part 3: How to read the numbers</strong></p>
 <ul>
-<li><strong>Efficiency: the shares add up exactly.</strong> All the
-Shapley values together equal prediction minus average prediction: <span class="math inline">\(\sum_j \phi_j = \hat f(\mathbf{x}) -
-\mathbb{E}[\hat f(X)]\)</span>. In words: add up every feature’s share
-and you get exactly the gap between this prediction and the average
-one.</li>
-<li><strong>Sign.</strong> Positive = this feature value pushed the
-prediction <strong>above</strong> the average. Negative = pushed it
-<strong>below</strong>.</li>
-<li><strong>Size.</strong> How much it pushed, in the units of the
-output (e.g. euros).</li>
-<li><strong>Example (from the lectures).</strong> The model predicts
-€300,000 for an apartment; the average prediction is €310,000. The
-−€10,000 gap might split as: park nearby +€30,000, area 50 m² +€10,000,
-2nd floor €0, cats banned −€50,000. These add up to −€10,000.</li>
+<li><strong>Efficiency</strong> = the shares add up exactly. All the
+Shapley values together equal this prediction minus the average
+prediction. The whole prize is handed out, no more, no less.</li>
+<li><strong>Sign</strong> = positive means this feature value pushed the
+prediction <strong>above</strong> the average. Negative means it pushed
+it <strong>below</strong>.</li>
+<li><strong>Size</strong> = how much it pushed. It’s in the same units
+as the output, for example euros.</li>
+<li><strong>Example (the lectures’ own case)</strong> = the model
+predicts €300,000 for an apartment. The average prediction is €310,000.
+So the gap is −€10,000. It might split like this:
+<ul>
+<li>park nearby: +€30,000</li>
+<li>area 50 m²: +€10,000</li>
+<li>2nd floor: €0</li>
+<li>cats banned: −€50,000</li>
+<li>Together these add up to −€10,000.</li>
+</ul></li>
 </ul>
-<p><strong>Why “fair”, and the caveats</strong></p>
+<p><strong>Part 4: Why “fair”, and the warnings</strong></p>
 <ul>
-<li><strong>Fair.</strong> Shapley values are the only way of splitting
-that satisfies all four rules: <strong>efficiency, symmetry, dummy,
-additivity</strong>.</li>
-<li><strong>Local, not global.</strong> It explains one prediction, not
-the whole model.</li>
-<li><strong>Not causal.</strong> It is not the “effect” of a feature in
+<li><strong>Fair</strong> = Shapley values are the only way of splitting
+that follows all four fairness rules. The rules are <strong>efficiency,
+symmetry, dummy, additivity</strong>.</li>
+<li><strong>Efficiency</strong> = the shares add up to the whole
+gap.</li>
+<li><strong>Symmetry</strong> = two features that help the same amount
+get the same share.</li>
+<li><strong>Dummy</strong> = a feature that never changes the prediction
+gets 0.</li>
+<li><strong>Additivity</strong> = if the model is two models added
+together, their shares add together too.</li>
+<li><strong>Local</strong> = it explains one prediction, not the whole
+model.</li>
+<li><strong>Model-agnostic</strong> = it works with any model. It only
+needs the model’s predictions.</li>
+<li><strong>Not causal</strong> = it is not the “effect” of a feature in
 a cause-and-effect sense.</li>
-<li><strong>Not a sensitivity analysis.</strong> It does not say how the
-prediction would change if you changed a feature.</li>
-<li><strong>Costly.</strong> The number of groups explodes as features
-grow (exponential), so in practice it is estimated by
-<strong>sampling</strong> (Monte Carlo / SHAP).</li>
-<li><strong>Needs data.</strong> The method needs access to data, not
+<li><strong>Not a sensitivity analysis</strong> = it does not tell you
+how the prediction would change if you changed a feature.</li>
+<li><strong>Costly</strong> = the number of possible groups explodes as
+features are added. So in practice it is estimated by trying random
+groups instead of all of them. This is called <strong>sampling</strong>
+(Monte Carlo), and it’s what SHAP does.</li>
+<li><strong>Needs data</strong> = the method needs access to data, not
 only the model.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
-<p>(Sub-question worth ~5 of 10.)</p>
+<p>(Sub-question worth about 5 of 10.)</p>
 <ol type="1">
-<li>Game-theory origin: players = feature values, prize = prediction −
-average prediction (≈1 pt).</li>
-<li>Core meaning: contribution of <span class="math inline">\(x_j\)</span> to (prediction − mean prediction),
-averaged over all coalitions (≈2 pts).</li>
-<li>Efficiency: values sum to prediction − average; positive pushes up,
-negative pushes down, size in output units (≈1 pt).</li>
-<li>Example (apartment) or caveat: local, not causal, costly to compute
-(≈1 pt).</li>
+<li>Game-theory origin: players = feature values, prize = this
+prediction minus the average prediction (≈1 pt).</li>
+<li>Core meaning: the feature value’s contribution to (prediction minus
+mean prediction), averaged over all groups of other features (≈2
+pts).</li>
+<li>Efficiency: the values add up to prediction minus average. Positive
+pushes up, negative pushes down, size in output units (≈1 pt).</li>
+<li>The apartment example, or a warning: local, not causal, costly to
+compute (≈1 pt).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
+<p><strong>If you want to write it more formally</strong></p>
 <ul>
-<li>The formula is not strictly required for “interpret”, but writing it
-shows exactly what is averaged.</li>
-<li>The apartment example is the lectures’ own case, so the numbers are
-the course’s own.</li>
+<li><span class="math inline">\(\phi_j = \sum_{S \subseteq N \setminus
+\{j\}} \frac{|S|!\,(n - |S| - 1)!}{n!}\,\big(v(S \cup \{j\}) -
+v(S)\big)\)</span>. In words: for every group <span class="math inline">\(S\)</span> of the other features, measure how much
+the expected prediction <span class="math inline">\(v\)</span> changes
+when feature <span class="math inline">\(j\)</span> joins; weight it by
+the fraction in front; add it all up.</li>
+<li><span class="math inline">\(\sum_j \phi_j = \hat f(\mathbf{x}) -
+\mathbb{E}[\hat f(X)]\)</span>. In words: all the shares add up to this
+prediction minus the average prediction.</li>
 </ul>
 <p><strong>Common traps</strong></p>
 <ul>
 <li>Saying “the Shapley value is the change in prediction if we remove
-the feature”. It is an <strong>average</strong> over all coalitions, not
-one removal.</li>
-<li>Saying it is “the effect of the feature” in a causal sense.</li>
-<li>Forgetting that the reference point is the <strong>average</strong>
+the feature”. It’s an <strong>average</strong> over all groups, not one
+removal.</li>
+<li>Saying it is “the effect of the feature”, as if it were cause and
+effect.</li>
+<li>Forgetting that the starting point is the <strong>average</strong>
 prediction, not zero.</li>
 </ul>
 <p><em>Source: XAI-part1.pdf p.16–24, p.30–44; XAI_guest
@@ -2278,103 +2277,107 @@ Question 3(b): Counterfactual explanation</h2>
 <p><strong>Official solution:</strong> none provided.</p>
 <p><strong>Question.</strong> (b) What is a counterfactual
 explanation?</p>
-<p><strong>What it’s really testing.</strong> Definition + example + the
-desired properties of a counterfactual. Course topic: Week 12, More XAI
-(guest lecture).</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
+<p><strong>In one sentence:</strong> What is a “what would need to
+change?” explanation, with an example and what makes a good one?</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Think of failing a test by a little.</p>
 <ul>
-<li><strong>Counterfactual</strong>: “contrary to fact”. A “what if
-things had been different?” scenario.</li>
-<li><strong>Counterfactual explanation (CE)</strong>: the smallest
-realistic change to one person’s inputs that would flip the model’s
-decision to the one they want.</li>
-<li><strong>Decision boundary</strong>: the dividing line between, e.g.,
-“loan rejected” and “loan approved”. Like the pass mark on an exam.</li>
-<li><strong>Derived decision</strong>: a yes/no decision built on top of
-a prediction, e.g. “approve if the predicted chance of not paying back
-is below 0.1”.</li>
-<li><strong>Data manifold</strong>: the region where real data actually
-lies. <strong>On-manifold</strong> = realistic, a combination that could
-really exist.</li>
-<li><strong>Actionable</strong>: only changes things the person can
-actually change (income, debt), not things like age or nationality.</li>
-<li><strong>Algorithmic recourse</strong>: another name for
-counterfactual explanations: telling someone what they can do to get a
-different outcome.</li>
+<li>The pass mark is 50. You got 45.</li>
+<li>The teacher says: “If you had got two more questions right, you
+would have passed.”</li>
+<li>That tells you exactly what to change to get a different
+result.</li>
 </ul>
-</div>
+<p>A counterfactual explanation does the same for a model’s decision. It
+tells one person the smallest realistic change that would flip the
+decision.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>Definition</strong></p>
+<p><strong>Part 1: Definition</strong></p>
 <ul>
-<li><strong>Explains one single prediction or decision.</strong> It
-finds <strong>changes to that person’s feature values</strong> that
-would lead to a <strong>different, desired prediction</strong>.</li>
-<li><strong>Answers the question “What would need to be different for
-the outcome to change?”</strong></li>
-<li><strong>Small changes, with limits.</strong> It looks for
-<strong>small</strong> changes, and only ones that can
+<li><strong>Counterfactual</strong> = “contrary to fact”. A “what if
+things had been different?” story.</li>
+<li><strong>Counterfactual explanation</strong> = explains one single
+prediction or decision. It finds <strong>changes to that person’s
+feature values</strong> that would lead to a <strong>different, desired
+prediction</strong>.</li>
+<li><strong>Feature values</strong> = the person’s inputs to the model,
+like income or debt.</li>
+<li><strong>The question it answers</strong> = “What would need to be
+different for the outcome to change?” Like “two more right
+answers”.</li>
+<li><strong>Small and realistic</strong> = it looks for
+<strong>small</strong> changes. And only ones that can
 <strong>realistically</strong> be made.</li>
 </ul>
-<p><strong>Example</strong></p>
+<p><strong>Part 2: Example</strong></p>
 <ul>
-<li><strong>The setup.</strong> A bank approves a loan only if the
-model’s predicted probability of default (not paying back) is below 0.1.
-Peter is rejected: the model predicts 20%.</li>
-<li><strong>The counterfactual.</strong> “If your yearly income were
-higher by a certain amount and your credit-card debt lower, the
-predicted default probability would drop below 10% and you would get the
+<li><strong>Default</strong> = not paying a loan back.</li>
+<li><strong>The setup</strong> = a bank approves a loan only if the
+model’s predicted chance of default is below 0.1 (10%). Peter is
+rejected. The model predicts 20%.</li>
+<li><strong>The counterfactual</strong> = “If your yearly income were
+higher by a certain amount, and your credit-card debt lower, the
+predicted chance of default would drop below 10%. Then you would get the
 loan.”</li>
-<li><strong>Several answers possible.</strong> One person can have
-several different counterfactuals, all lying just across the decision
-boundary.</li>
+<li><strong>Decision boundary</strong> = the dividing line between
+“rejected” and “approved”. Like the pass mark of 50.</li>
+<li><strong>Several answers possible</strong> = one person can have
+several different counterfactuals. All of them sit just across the
+decision boundary. Like “two more right answers in maths, or three in
+history”.</li>
 </ul>
-<p><strong>What makes a good counterfactual (desired
-properties)</strong></p>
+<p><strong>Part 3: What makes a good counterfactual</strong></p>
 <ul>
-<li><strong>Valid</strong>: it really produces the desired
-decision.</li>
-<li><strong>Low cost</strong>: few and small changes.</li>
-<li><strong>Actionable</strong>: only changes features the person can
-control.</li>
-<li><strong>On-manifold</strong>: a realistic combination of values, not
-an impossible point.</li>
+<li><strong>Valid</strong> = it really gives the desired decision. Peter
+really gets the loan.</li>
+<li><strong>Low cost</strong> = few and small changes.</li>
+<li><strong>Actionable</strong> = only changes things the person can
+control, like income or debt. Not things like age or nationality.</li>
+<li><strong>On-manifold</strong> = a realistic combination of values.
+Not an impossible person who could never exist. “Manifold” here just
+means the area where real data lies.</li>
 </ul>
-<p><strong>Classification, advantage, limitation</strong></p>
+<p><strong>Part 4: What kind of method it is, plus one good and one bad
+side</strong></p>
 <ul>
-<li><strong>Local and model-agnostic.</strong> In the guest lecture’s
-classification, it explains one <strong>derived decision</strong>
-through the effect of changing feature values, and works with any model.
-Also called <strong>algorithmic recourse</strong>.</li>
-<li><strong>Advantage.</strong> Very user-friendly, and needs no
-knowledge of the model’s insides.</li>
-<li><strong>Limitations.</strong> It gives <strong>examples</strong>,
-not feature importances. And the nearest counterfactual can be
-unrealistic, so we must search for on-manifold, actionable ones.</li>
+<li><strong>Local</strong> = it explains one decision, not the whole
+model.</li>
+<li><strong>Derived decision</strong> = a yes/no decision built on top
+of a prediction. For example, “approve if the predicted chance of
+default is below 0.1”. The guest lecture puts counterfactuals here: they
+explain a derived decision by changing feature values.</li>
+<li><strong>Model-agnostic</strong> = it works with any model. It only
+needs the model’s answers.</li>
+<li><strong>Algorithmic recourse</strong> = another name for it. Telling
+someone what they can do to get a different outcome.</li>
+<li><strong>Advantage</strong> = very easy for people to understand. And
+it needs no knowledge of the model’s insides.</li>
+<li><strong>Limitations</strong> = it gives <strong>examples</strong>,
+not how important each feature is. And the nearest counterfactual can be
+unrealistic. So we must search for realistic (on-manifold) changes the
+person can actually make (actionable).</li>
+<li><strong>Why this pays</strong> = the four good-counterfactual
+qualities and this sorting come from the Week 12 guest lecture. The 2024
+students did not have that lecture. Using them shows up-to-date course
+knowledge.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
-<p>(Sub-question worth ~5 of 10.)</p>
+<p>(Sub-question worth about 5 of 10.)</p>
 <ol type="1">
-<li>Definition: smallest changes to one instance’s feature values that
+<li>Definition: the smallest changes to one person’s feature values that
 flip the prediction to a desired one (≈2 pts).</li>
-<li>Concrete example: Peter’s loan (≈1 pt).</li>
-<li>Desired properties: valid, low cost, actionable, on-manifold (≈1
+<li>A concrete example: Peter’s loan (≈1 pt).</li>
+<li>What makes a good one: valid, low cost, actionable, on-manifold (≈1
 pt).</li>
-<li>Classification (local, model-agnostic, algorithmic recourse) plus an
-advantage or limitation (≈1 pt).</li>
+<li>What kind of method it is (local, model-agnostic, algorithmic
+recourse), plus an advantage or a limitation (≈1 pt).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
-<ul>
-<li>The four desired properties and the classification come from the
-Week 12 guest lecture, which the 2024 students did not have. Using them
-shows up-to-date course knowledge.</li>
-</ul>
 <p><strong>Common traps</strong></p>
 <ul>
-<li>Mixing it up with a feature-importance method. SHAP/LIME give
-contributions; counterfactuals give a “what-if” example.</li>
-<li>An example that changes something the person cannot change (age,
-gender). That breaks “actionable”.</li>
+<li>Mixing it up with a feature-importance method. SHAP and LIME give
+each feature’s share. Counterfactuals give a “what-if” example.</li>
+<li>An example that changes something the person cannot change, like age
+or gender. That breaks “actionable”.</li>
 </ul>
 <p><em>Source: XAI_guest lecture_BI_autumn_26_final_print.pdf p.6,
 p.35–39; 1-slides summary of XAI methods.pdf p.1.</em></p>
@@ -5145,128 +5148,134 @@ Open Question 1: Challenges deep learning faces today</h2>
 <p><strong>Official solution:</strong> none provided.</p>
 <p><strong>Question.</strong> Discuss at least two challenges that deep
 learning faces today.</p>
-<p><strong>What it’s really testing.</strong> You can name current
-problems of deep learning <strong>and</strong> discuss each: what it is,
-why it happens, an example, and what is done about it. Course topic:
-Week 1, Introduction (summary, challenges, research directions); links
-to XAI, regularization and CNN adversarial attacks.</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
-<ul>
-<li><strong>Labelled data</strong>: examples that come with the right
-answer attached, like photos each tagged “cat” or “dog”. Often
-expensive, because people have to add the tags by hand.</li>
-<li><strong>Generalization</strong>: doing well on new data the model
-has never seen, not just on the examples it practised on.</li>
-<li><strong>Robustness</strong>: staying correct when the input changes
-a little, or comes from a slightly different situation.</li>
-<li><strong>Adversarial attack</strong>: a tiny change to an input, too
-small for a human to notice, that makes the model give a wrong
-answer.</li>
-<li><strong>Interpretability / explainability</strong>: being able to
-understand <em>why</em> the model gave a certain answer.</li>
-<li><strong>Black box</strong>: a model whose reasoning you cannot read
-directly. You see what goes in and what comes out, but not why.</li>
-<li><strong>Bias and fairness</strong>: the model treats groups of
-people unequally, often because the training data were lopsided.</li>
-<li><strong>Hallucination</strong>: a language model confidently stating
-something false.</li>
-<li><strong>Privacy and accountability</strong>: protecting people’s
-personal data, and being able to say who is responsible for a model’s
-decision.</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> Name two or three big problems deep
+learning still has, and explain each one properly.</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Think of deep learning as a star student. This student learned by
+reading millions of worked examples. That took huge piles of practice
+sheets and many study hours. The student sometimes memorises answers
+instead of understanding them. A sneaky trick question can fool them.
+And when asked “how did you get that?”, they cannot explain.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p>Open with one sentence: deep learning has had great success, but it
-still faces several important challenges. Then discuss each challenge in
-the same order: <strong>what it is → why it happens → an example → what
-is done about it</strong>. Three challenges is a strong answer.</p>
+<p><strong>How to set it out</strong></p>
+<ul>
+<li><strong>Opening line</strong> = start with one sentence. Deep
+learning has had great success, but it still faces several important
+challenges.</li>
+<li><strong>Same four steps for each challenge</strong> = what it is,
+why it happens, an example, what is done about it.</li>
+<li><strong>How many</strong> = two is the minimum. Three is a strong
+answer.</li>
+</ul>
 <p><strong>Challenge 1: Data and computation</strong></p>
 <ul>
-<li><strong>What and why.</strong> Deep networks have <strong>millions
-to trillions of parameters</strong> (adjustable numbers). To set so many
-numbers well, they need <strong>very large, often labelled
-datasets</strong> and <strong>huge computing power</strong>.</li>
-<li><strong>Example.</strong> <strong>Labelling is costly</strong>:
-medical images need experts to label them. <strong>Training big
-models</strong> takes many GPUs (special computer chips) for weeks, with
-<strong>high energy use and cost</strong>.</li>
-<li><strong>Why it matters.</strong> Only a few can afford to train such
-models, and there is an <strong>environmental cost</strong>.</li>
-<li><strong>What is done about it.</strong> <strong>Transfer
-learning</strong>: reuse an already-trained model, so you need less
-data. <strong>Efficient AI</strong> research: smaller models, sparsity
-(many weights set to zero) and quantisation (storing numbers with less
+<li><strong>What and why</strong> = deep networks have <strong>millions
+to trillions of parameters</strong>. Parameters are the adjustable
+numbers inside the network. Setting so many numbers well needs
+<strong>very large datasets</strong>, often <strong>labelled</strong>,
+and <strong>huge computing power</strong>. That is the student’s huge
+pile of practice sheets.</li>
+<li><strong>Labelled data</strong> = examples with the right answer
+attached, like photos tagged “cat” or “dog”. People usually add the tags
+by hand.</li>
+<li><strong>Example: labelling is costly</strong> = medical images need
+experts to label them.</li>
+<li><strong>Example: training big models is costly</strong> = it takes
+many GPUs (special computer chips) for weeks. That means <strong>high
+energy use and high cost</strong>.</li>
+<li><strong>Why it matters</strong> = only a few can afford to train
+such models. There is also an <strong>environmental cost</strong>.</li>
+<li><strong>What is done: transfer learning</strong> = reuse a model
+that is already trained, so you need less data.</li>
+<li><strong>What is done: efficient AI</strong> = research on smaller
+models. Also <strong>sparsity</strong> (many weights set to zero). And
+<strong>quantisation</strong> (storing numbers with less
 precision).</li>
 </ul>
 <p><strong>Challenge 2: Generalization and robustness</strong></p>
 <ul>
-<li><strong>What and why.</strong> Deep networks have <strong>high
-capacity</strong>: they can memorise. So they can
-<strong>overfit</strong>, i.e. learn the training data too closely, like
-a student who memorises past answers but cannot handle a new question.
-They may also <strong>fail when new data differ</strong> from the
-training data.</li>
-<li><strong>Example.</strong> <strong>Adversarial attacks</strong>:
-adding a tiny, invisible amount of noise to a <strong>panda</strong>
-photo made a network call it a <strong>gibbon with 99.3%
-confidence</strong>.</li>
-<li><strong>Why it matters.</strong> This is dangerous in
-<strong>safety-critical uses</strong> such as <strong>self-driving
+<li><strong>Generalization</strong> = doing well on new data the model
+has never seen. Not just on the examples it practised on.</li>
+<li><strong>Robustness</strong> = staying correct when the input changes
+a little, or comes from a slightly different situation.</li>
+<li><strong>What and why</strong> = deep networks have <strong>high
+capacity</strong>. That means they are able to memorise. So they can
+<strong>overfit</strong>: learn the training data too closely. Like the
+student who memorises past answers but cannot handle a new
+question.</li>
+<li><strong>New data that differ</strong> = the model may also
+<strong>fail when new data look different</strong> from the training
+data.</li>
+<li><strong>Example: adversarial attack</strong> = a tiny change to an
+input that a human would not notice. It makes the model give a wrong
+answer. Adding invisible noise to a <strong>panda</strong> photo made a
+network say <strong>“gibbon” with 99.3% confidence</strong>. That is the
+sneaky trick question.</li>
+<li><strong>Why it matters</strong> = this is dangerous in
+<strong>safety-critical uses</strong>, such as <strong>self-driving
 cars</strong>.</li>
-<li><strong>What is done about it.</strong>
-<strong>Regularization</strong> helps against overfitting: dropout,
-weight decay, early stopping, data augmentation. But robustness is still
-an <strong>open problem</strong>.</li>
+<li><strong>What is done: regularization</strong> = extra training
+tricks that stop the model memorising. <strong>Dropout</strong> =
+randomly switch off some units during training. <strong>Weight
+decay</strong> = keep the weights small. <strong>Early stopping</strong>
+= stop training before it starts memorising. <strong>Data
+augmentation</strong> = make extra training examples from changed copies
+of existing ones.</li>
+<li><strong>Still unsolved</strong> = robustness is still an
+<strong>open problem</strong>.</li>
 </ul>
 <p><strong>Challenge 3: Interpretability</strong></p>
 <ul>
-<li><strong>What and why.</strong> Deep networks are <strong>black
-boxes</strong>. With millions of weights, it is hard to see
-<strong>why</strong> a particular answer came out.</li>
-<li><strong>Why it matters.</strong> <strong>Trust</strong>,
-<strong>debugging</strong> (finding mistakes), people’s <strong>right to
-contest</strong> a decision, and laws such as the <strong>GDPR</strong>
-and the <strong>EU AI Act</strong>.</li>
-<li><strong>Example.</strong> An image classifier that told
-<strong>wolves from huskies</strong> turned out to be looking at
+<li><strong>Interpretability (explainability)</strong> = being able to
+understand <em>why</em> the model gave a certain answer.</li>
+<li><strong>What and why</strong> = deep networks are <strong>black
+boxes</strong>. You see what goes in and what comes out, but not why.
+With millions of weights, the reasoning is hard to read. That is the
+student who cannot explain their answer.</li>
+<li><strong>Why it matters</strong> = <strong>trust</strong>.
+<strong>Debugging</strong>, which means finding mistakes. People’s
+<strong>right to contest</strong> a decision about them. And laws such
+as the <strong>GDPR</strong> and the <strong>EU AI Act</strong>.</li>
+<li><strong>Example: wolves and huskies</strong> = an image model told
+<strong>wolves from huskies</strong>. It turned out to be looking at
 <strong>snow in the background</strong>, not at the animal.</li>
-<li><strong>What is done about it.</strong> <strong>Explainable-AI
-(XAI)</strong> methods: <strong>LIME, SHAP, Grad-CAM, counterfactual
-explanations</strong>. But they are <strong>approximations</strong>, and
-they can themselves be misread.</li>
+<li><strong>What is done: Explainable AI (XAI)</strong> = methods that
+try to explain a model’s answer. Name them: <strong>LIME, SHAP,
+Grad-CAM, counterfactual explanations</strong>.</li>
+<li><strong>The catch</strong> = these methods are only
+<strong>approximations</strong>. They can themselves be misread.</li>
 </ul>
 <p><strong>Other challenges (one line to show breadth)</strong></p>
 <ul>
-<li><strong>Bias and fairness</strong>: models can copy discrimination
-that is in the training data.</li>
-<li><strong>Reliability and safety</strong>:
-e.g. <strong>hallucinations</strong> in large language models.</li>
-<li><strong>Privacy and accountability</strong>.</li>
+<li><strong>Bias and fairness</strong> = the model treats groups of
+people unequally. It can copy discrimination that is in the training
+data.</li>
+<li><strong>Reliability and safety</strong> = for example
+<strong>hallucinations</strong>, when a language model confidently says
+something false.</li>
+<li><strong>Privacy and accountability</strong> = protecting people’s
+personal data. And being able to say who is responsible for a model’s
+decision.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>At least two valid challenges, clearly named; three is better (≈2
+<li>At least two challenges, clearly named; three is better (≈2
 pts).</li>
 <li>For each: why it happens and why it matters (≈2 + 2 pts).</li>
-<li>A concrete example for each: expert labelling, panda → gibbon,
-husky/wolf with snow (≈2 pts).</li>
-<li>What is done about it (transfer learning, regularization, XAI), plus
-a one-line list of other challenges (≈2 pts).</li>
+<li>A real example for each: expert labelling, panda to gibbon, huskies
+and snow (≈2 pts).</li>
+<li>What is done about it: transfer learning, regularization, XAI. Plus
+one line listing other challenges (≈2 pts).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
-<ul>
-<li>Three challenges instead of two, each with a course example and a
-“what is done about it” sentence.</li>
-<li>A last line naming more challenges (bias, hallucinations, privacy)
-shows breadth without costing time.</li>
-</ul>
 <p><strong>Common traps</strong></p>
 <ul>
-<li>Listing five challenges with one sentence each and no discussion.
-“Discuss” means explain why and give examples.</li>
-<li>Talking about AI problems in general without linking them to what
-makes <em>deep</em> learning special (many parameters, black box).</li>
+<li>Listing five challenges with one sentence each. “Discuss” means
+explain why and give examples.</li>
+<li>Talking about AI problems in general. Link each one to what makes
+<em>deep</em> learning special: huge numbers of parameters, black
+box.</li>
+<li>Forgetting the “what is done about it” sentence for each
+challenge.</li>
 </ul>
 <p><em>Source: introduction-DL.pdf p.30, p.44–45; regularization.pdf
 p.12, p.14, p.38–40; cnns-applications.pdf p.29–31, p.34–37;
@@ -5438,114 +5447,98 @@ p.17, p.21–22, p.44.</em></p>
 <p><strong>Official solution:</strong> none provided.</p>
 <p><strong>Question.</strong> (a) What is transfer learning? Provide an
 example.</p>
-<p><strong>What it’s really testing.</strong> Definition + how it is
-done (feature extraction vs fine-tuning) + a concrete example. This
-exact question was repeated word for word in Fall 2025. Course topics:
-Week 1, Week 4 (inductive bias), Week 6 (Lab 6.1).</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
-<ul>
-<li><strong>Pre-trained model</strong>: a network that has already been
-trained on a big dataset, for example ImageNet (over 14 million labelled
-everyday photos).</li>
-<li><strong>Source task / target task</strong>: the big task the model
-was first trained on, and the new task you actually care about.</li>
-<li><strong>Fine-tuning</strong>: keep training (some of) the
-pre-trained weights on your new data, usually with small steps (a small
-learning rate).</li>
-<li><strong>Feature extraction</strong>: keep the pre-trained layers
-exactly as they are (“frozen”) and train only a new final part on
-top.</li>
-<li><strong>Freeze a layer</strong>: lock its weights so training does
-not change them.</li>
-<li><strong>Classification head</strong>: the last layers, which turn
-the learned features into a class answer (e.g. “ship” or “no
-ship”).</li>
-<li><strong>Inductive bias</strong>: an assumption built into learning
-that helps it work on new data. Here the assumption is: “the two tasks
-share useful structure”.</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> Explain how a model trained on one
+job is reused for a new, similar job, and give a real case.</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Someone who already plays the guitar learns the ukulele faster than a
+total beginner. They do not start from zero. Finger skills and chords
+carry over. They only need to learn what is new about the ukulele.
+Transfer learning does the same with a trained network.</p>
 <p><strong>The answer, explained simply</strong></p>
 <p><strong>What transfer learning is</strong></p>
 <ul>
-<li><strong>Reuse a pre-trained model.</strong> Take a model already
-trained on one (usually large) <strong>source task</strong> and use it
-as the <strong>starting point</strong> for a different but
-<strong>related target task</strong>. You do not start from random
-weights.</li>
-<li>Everyday comparison: someone who already plays the guitar learns the
-ukulele faster than a total beginner. The skills carry over.</li>
+<li><strong>Pre-trained model</strong> = a network already trained on a
+big dataset. For example ImageNet: over 14 million labelled everyday
+photos. That is the guitar player.</li>
+<li><strong>Source task</strong> = the big job the model learned first.
+Playing guitar.</li>
+<li><strong>Target task</strong> = the new job you actually care about.
+It must be <strong>related</strong> to the source task. Playing
+ukulele.</li>
+<li><strong>Transfer learning</strong> = use the pre-trained model as
+the <strong>starting point</strong> for the target task. You do
+<strong>not</strong> start from random weights.</li>
+<li><strong>This question was asked word for word again in Fall
+2025</strong> = so learn this answer well.</li>
 </ul>
 <p><strong>Why it works</strong></p>
 <ul>
-<li><strong>Shared structure (the inductive bias).</strong> The two
-tasks have something in common.</li>
-<li>For images: the <strong>early layers of a CNN</strong> learn
-<strong>general features</strong> such as <strong>edges, textures and
-shapes</strong>. These are useful for almost any image problem.</li>
+<li><strong>Shared structure</strong> = the two tasks have something in
+common. The course calls this assumption an <strong>inductive
+bias</strong>: an assumption built into learning that helps it work on
+new data.</li>
+<li><strong>For images</strong> = the <strong>early layers of a
+CNN</strong> learn <strong>general features</strong>. These are
+<strong>edges, textures and shapes</strong>. They are useful for almost
+any image problem. Like chords that work on both instruments.</li>
 </ul>
 <p><strong>How it is done</strong></p>
 <ul>
-<li><strong>Remove the old output layer</strong> and <strong>add a new
-output layer</strong> for the new classes.</li>
-<li>Then choose one of two options:
-<ul>
-<li><strong>Feature extraction</strong>: <strong>freeze</strong> the
-pre-trained layers and train <strong>only the new head</strong>.</li>
-<li><strong>Fine-tuning</strong>: also <strong>unfreeze some of the
-deeper layers</strong> and train them further with a <strong>small
-learning rate</strong>.</li>
-</ul></li>
+<li><strong>Step 1: swap the last part</strong> = <strong>remove the old
+output layer</strong>. <strong>Add a new output layer</strong> for the
+new classes. The last layers are called the <strong>classification
+head</strong>. They turn the learned features into an answer, such as
+“ship” or “no ship”.</li>
+<li><strong>Step 2: pick one of two options.</strong></li>
+<li><strong>Feature extraction</strong> = <strong>freeze</strong> the
+pre-trained layers. Freeze means lock the weights so training does not
+change them. Then train <strong>only the new head</strong>.</li>
+<li><strong>Fine-tuning</strong> = also <strong>unfreeze some of the
+deeper layers</strong>. Train them a bit more with a <strong>small
+learning rate</strong>, which means small, careful steps.</li>
+<li><strong>Say clearly what is frozen and what is retrained</strong> =
+this shows you understand how it works.</li>
 </ul>
-<p><strong>Example</strong></p>
+<p><strong>Example (give both)</strong></p>
 <ul>
-<li><strong>Skin cancer (melanoma) diagnosis, Esteva et
-al. (2017).</strong> A CNN with about <strong>25 million
-parameters</strong> was first trained on <strong>1.28 million images of
-everyday objects</strong>. It was then <strong>fine-tuned</strong> on
-<strong>129,000 skin-lesion images</strong> whose labels came from
-<strong>biopsies</strong>. Source = everyday objects; target = skin
+<li><strong>Skin cancer (melanoma), Esteva et al. (2017)</strong> = a
+CNN with about <strong>25 million parameters</strong> (adjustable
+numbers). It was first trained on <strong>1.28 million images of
+everyday objects</strong>. Then it was <strong>fine-tuned</strong> on
+<strong>129,000 skin-lesion images</strong>. Their labels came from
+<strong>biopsies</strong>. Source = everyday objects. Target = skin
 lesions.</li>
-<li><strong>Course lab example.</strong> A <strong>ResNet50 pre-trained
-on ImageNet</strong> was reused to classify <strong>satellite
+<li><strong>Course lab</strong> = a <strong>ResNet50 pre-trained on
+ImageNet</strong> was reused. It classified <strong>satellite
 images</strong> as <strong>“ship” or “no ship”</strong>.</li>
 </ul>
-<p><strong>Advantages and limitation</strong></p>
+<p><strong>Good side and bad side</strong></p>
 <ul>
-<li><strong>Advantages.</strong> Needs <strong>much less labelled data
-and computing</strong>. Training is <strong>faster</strong>, and it
-often <strong>generalizes better</strong> when target data are
-scarce.</li>
-<li><strong>Limitation.</strong> It only helps if the source and target
-tasks are <strong>similar enough</strong>. If not, or if the learning
-rate is unsuitable, fine-tuning can even <strong>lower
-performance</strong>.</li>
+<li><strong>Advantages</strong> = needs <strong>much less labelled data
+and computing</strong>. Training is <strong>faster</strong>. It often
+works better on new data when you have only a little target data.</li>
+<li><strong>Limitation</strong> = it only helps if the two tasks are
+<strong>similar enough</strong>. If not, or if the learning rate is
+wrong, fine-tuning can even <strong>make results worse</strong>. A
+guitar player gains little when learning the drums.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <p>Sub-question worth about 5 of 10 points.</p>
 <ol type="1">
-<li>Definition: reuse a model pre-trained on a source task for a related
+<li>Definition: reuse a model trained on a source task for a related
 target task (≈2 pts).</li>
-<li>How: replace the head; freeze (feature extraction) or fine-tune (≈1
-pt).</li>
-<li>A concrete example with clear source → target, e.g. melanoma or
-ship/no ship (≈1.5 pts).</li>
-<li>Why it works (shared features) and an advantage or limitation (≈0.5
-pt).</li>
+<li>How: replace the head; then freeze (feature extraction) or fine-tune
+(≈1 pt).</li>
+<li>A real example with a clear source and target: melanoma, or ship /
+no ship (≈1.5 pts).</li>
+<li>Why it works (shared features), plus one advantage or limitation
+(≈0.5 pt).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
-<ul>
-<li>Give the <em>mechanism</em>: what is frozen and what is
-retrained.</li>
-<li>Give two examples (one from the lectures, one from the lab) and one
-limitation.</li>
-</ul>
 <p><strong>Common traps</strong></p>
 <ul>
-<li>An example without a “source → target” step. “Using a CNN for
-images” is <strong>not</strong> transfer learning.</li>
-<li>Confusing it with <strong>multi-task learning</strong>, which trains
+<li>An example with no “source to target” step. “Using a CNN for images”
+is <strong>not</strong> transfer learning.</li>
+<li>Mixing it up with <strong>multi-task learning</strong>. That trains
 several tasks <strong>at the same time</strong> with one shared
 network.</li>
 </ul>
@@ -5558,130 +5551,121 @@ Question 3(b): Multimodal learning</h2>
 <p><strong>Official solution:</strong> none provided.</p>
 <p><strong>Question.</strong> (b) What is multimodal learning? Provide
 an example.</p>
-<p><strong>What it’s really testing.</strong> Definition (several data
-types about the same object → shared representation) + approaches + an
-example. Repeated word for word in Fall 2025. Course topics: optional
-multimodal-VAE lecture (Week 10), Week 1 (multimodal AI), Week 8
-(transformers).</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
-<ul>
-<li><strong>Modality</strong>: a type of data, a “way of measuring”
-something: text, images, audio, numbers in a table.</li>
-<li><strong>Multimodal learning</strong>: learning from two or more
-modalities that describe the <strong>same</strong> thing, e.g. a photo
-<strong>and</strong> its caption.</li>
-<li><strong>Representation</strong>: the list of numbers a model builds
-inside itself to describe an input.</li>
-<li><strong>Shared (joint) representation</strong>: one list of numbers
-that combines the information from all the modalities.</li>
-<li><strong>Joint vs coordinated representation</strong>: joint = all
-modalities are put into one common space. Coordinated = each modality
-gets its own space, and the spaces are linked to each other.</li>
-<li><strong>Fusion</strong>: all modalities are available both during
-training and when making predictions. <strong>Cross-modality
-learning</strong>: some modalities are missing when making
-predictions.</li>
-<li><strong>Multimodal VAE</strong>: a VAE (variational autoencoder)
-whose hidden code is learned from several modalities at once.</li>
-<li><strong>Posterior</strong> (here): the encoder’s best guess of the
-hidden code <span class="math inline">\(\mathbf{z}\)</span> after seeing
-one modality. <strong>Product of experts</strong>: combine the guesses
-from whichever modalities are available by multiplying them. A missing
-modality is simply left out.</li>
-<li><strong>AUC</strong>: a score for a classifier from 0.5 (as good as
-a coin flip) to 1 (perfectly ranks bankrupt firms above healthy ones)
-(general knowledge, not in course files; the lecture only reports the
-AUC values).</li>
-<li><strong><span class="math inline">\(f: (\mathbf{x}_1, \mathbf{x}_2)
-\to \mathbf{z}\)</span></strong>: “a function that takes modality 1 and
-modality 2 and gives back one shared code <span class="math inline">\(\mathbf{z}\)</span>”.</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> Explain how a model learns from
+several types of data about the same thing, and give a real case.</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>A doctor can read your notes. A doctor can also look at your X-ray.
+Each one shows something the other misses. A doctor who uses both knows
+more than one who uses only one. Multimodal learning lets a model “read
+the notes and look at the X-ray” at the same time.</p>
 <p><strong>The answer, explained simply</strong></p>
 <p><strong>What multimodal learning is</strong></p>
 <ul>
-<li><strong>Learning from several modalities of the same
-object.</strong> Different types of measurement, such as images, text,
-audio or table numbers, all describing the same thing.</li>
-<li><strong>Goal: a shared representation.</strong> Combine them into
-one code: <span class="math inline">\(f: (\mathbf{x}_1, \mathbf{x}_2)
-\to \mathbf{z}\)</span>. In words: a function takes modality 1 (<span class="math inline">\(\mathbf{x}_1\)</span>) and modality 2 (<span class="math inline">\(\mathbf{x}_2\)</span>) and returns one shared code
-(<span class="math inline">\(\mathbf{z}\)</span>).</li>
+<li><strong>Modality</strong> = a type of data, a “way of measuring”
+something. For example text, images, audio, or numbers in a table. The
+notes and the X-ray are two modalities.</li>
+<li><strong>Multimodal learning</strong> = learning from <strong>two or
+more modalities</strong> that describe the <strong>same</strong> thing.
+For example a photo <strong>and</strong> its caption.</li>
+<li><strong>Representation</strong> = the list of numbers a model builds
+inside itself to describe an input.</li>
+<li><strong>Goal: a shared representation</strong> = combine all the
+modalities into <strong>one shared code</strong>. Like the doctor’s
+single overall picture of the patient.</li>
+<li><strong>This question was asked word for word again in Fall
+2025</strong> = so learn this answer well.</li>
 </ul>
 <p><strong>Why it helps</strong></p>
 <ul>
-<li><strong>Complementary information.</strong> Each modality holds
-information the others lack. Together they give a <strong>richer and
-more robust</strong> representation.</li>
-<li>Everyday comparison: a doctor who both reads your notes and looks at
-your X-ray knows more than one who does only one of them.</li>
+<li><strong>Complementary information</strong> = each modality holds
+facts the others lack.</li>
+<li><strong>Result</strong> = together they give a <strong>richer and
+more robust</strong> description. Robust means it still works when
+something changes a little.</li>
 </ul>
-<p><strong>How it is done (the course’s words)</strong></p>
+<p><strong>How it is done (use the course’s words)</strong></p>
 <ul>
-<li><strong>Joint representation</strong>: all modalities are mapped
-into <strong>one common hidden space</strong>.</li>
-<li><strong>Coordinated representation</strong>: each modality has
-<strong>its own representation</strong>, and the representations are
-<strong>linked</strong>.</li>
-<li><strong>Fusion</strong>: all modalities are available all the
-time.</li>
-<li><strong>Cross-modality learning</strong>: some modalities may be
-<strong>missing at test time</strong>. Multimodal VAEs handle this by
-<strong>combining the posteriors</strong> of the available modalities,
-e.g. with a <strong>product of experts</strong>.</li>
+<li><strong>Joint representation</strong> = all modalities are put into
+<strong>one common hidden space</strong>. One shared code for
+everything.</li>
+<li><strong>Coordinated representation</strong> = each modality gets
+<strong>its own code</strong>. The codes are then
+<strong>linked</strong> to each other.</li>
+<li><strong>Fusion</strong> = all modalities are available both during
+training and when making predictions.</li>
+<li><strong>Cross-modality learning</strong> = some modalities may be
+<strong>missing when making predictions</strong>. Like a patient who has
+notes but no X-ray.</li>
+<li><strong>Multimodal VAE</strong> = a VAE (variational autoencoder)
+whose hidden code is learned from several modalities at once.</li>
+<li><strong>How a multimodal VAE handles a missing modality</strong> =
+each available modality gives its own best guess of the hidden code. The
+exam word for this guess is the <strong>posterior</strong>. A
+<strong>product of experts</strong> combines these guesses by
+multiplying them. A missing modality is simply left out.</li>
 </ul>
-<p><strong>Example</strong></p>
+<p><strong>Example (give both)</strong></p>
 <ul>
-<li><strong>Bankruptcy prediction (course guest lecture).</strong> A
-<strong>multimodal VAE</strong> combined companies’ <strong>accounting
-and financial numbers</strong> with the <strong>text of management’s
-discussion</strong> in their annual reports. It learned a shared hidden
-representation that <strong>predicted bankruptcy better than
-single-modality benchmarks</strong> (<strong>AUC 0.9315 one year
-ahead</strong>), even though the <strong>text was missing for some
-companies</strong>.</li>
-<li><strong>Familiar example.</strong> A multimodal model like
-<strong>GPT-4o or Gemini</strong> takes an <strong>image and a text
-question</strong> together and answers about the image.</li>
+<li><strong>Bankruptcy prediction (course guest lecture)</strong> = a
+<strong>multimodal VAE</strong> combined two things about each company.
+Its <strong>accounting and financial numbers</strong>. And the
+<strong>text of management’s discussion</strong> in its annual
+report.</li>
+<li><strong>What it achieved</strong> = it learned one shared hidden
+code. That code <strong>predicted bankruptcy better than models using
+only one modality</strong>. Its score was <strong>AUC 0.9315, one year
+ahead</strong>. This worked even though the <strong>text was missing for
+some companies</strong>.</li>
+<li><strong>AUC</strong> = a score for how well a model sorts cases. 0.5
+is as good as a coin flip. 1 means bankrupt firms are always ranked
+above healthy ones (general knowledge, not in course files; the lecture
+only reports the AUC values).</li>
+<li><strong>Familiar example</strong> = a model like <strong>GPT-4o or
+Gemini</strong>. You give it an <strong>image and a text
+question</strong> together. It answers about the image.</li>
 </ul>
-<p><strong>Advantages and challenges</strong></p>
+<p><strong>Good side and bad side</strong></p>
 <ul>
-<li><strong>Advantages.</strong> <strong>Better predictions</strong>,
-and the ability to <strong>generate one modality from another</strong>
-(e.g. images from text).</li>
-<li><strong>Challenges.</strong> <strong>Aligning</strong> very
-different data types; <strong>handling missing modalities</strong>; and
-the <strong>cost of modelling all combinations</strong>: with <span class="math inline">\(M\)</span> modalities there are <span class="math inline">\(2^M - 1\)</span> possible subsets. In words: every
-non-empty mix of modalities counts, so with 3 modalities there are
-already 7.</li>
+<li><strong>Advantages</strong> = <strong>better predictions</strong>.
+And it can <strong>create one modality from another</strong>, for
+example images from text.</li>
+<li><strong>Challenge: aligning</strong> = matching up very different
+types of data is hard.</li>
+<li><strong>Challenge: missing modalities</strong> = some data types may
+not be there for every case.</li>
+<li><strong>Challenge: too many combinations</strong> = every non-empty
+mix of modalities counts. With 3 modalities there are already 7 mixes.
+The number grows very fast.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <p>Sub-question worth about 5 of 10 points.</p>
 <ol type="1">
-<li>Definition: several modalities of the same object → one shared
-representation (≈2 pts).</li>
+<li>Definition: several modalities of the same thing, turned into one
+shared representation (≈2 pts).</li>
 <li>Why and how: complementary information; joint vs coordinated; fusion
 vs missing modalities (≈1 pt).</li>
-<li>A concrete example: bankruptcy multimodal VAE, plus GPT-4o/Gemini
-(≈1.5 pts).</li>
+<li>A real example: bankruptcy multimodal VAE with its AUC, plus GPT-4o
+or Gemini (≈1.5 pts).</li>
 <li>One advantage or challenge (≈0.5 pt).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
+<p><strong>If you want to write it more formally</strong></p>
 <ul>
-<li>Use the course’s own words: joint/coordinated,
-fusion/cross-modality.</li>
-<li>Give a real result from the lecture (AUC 0.9315) plus an everyday
-example the examiner will recognise.</li>
+<li>Shared code: <span class="math inline">\(f: (\mathbf{x}_1,
+\mathbf{x}_2) \to \mathbf{z}\)</span>. In words: a function takes
+modality 1 and modality 2 and gives back one shared code.</li>
+<li>Number of combinations: with <span class="math inline">\(M\)</span>
+modalities there are <span class="math inline">\(2^M - 1\)</span>
+possible subsets. In words: every non-empty mix counts, so 3 modalities
+give 7.</li>
 </ul>
 <p><strong>Common traps</strong></p>
 <ul>
-<li>Confusing “multimodal” with “multi-task” (several outputs) or
+<li>Mixing up “multimodal” with “multi-task” (several outputs) or
 “multiclass” (several classes).</li>
-<li>An example with only one data type, e.g. “a model that reads many
-texts”.</li>
-<li>Confusing it with “multimodal distribution” from statistics (a
-distribution with several peaks).</li>
+<li>An example with only one type of data, such as “a model that reads
+many texts”.</li>
+<li>Mixing it up with a “multimodal distribution” from statistics. That
+just means a spread of values with several peaks.</li>
 </ul>
 <p><em>Source: multimodal-VAEs(optional).pdf p.4–8, p.9–14, p.16–20,
 p.24–30; introduction-DL.pdf p.18, p.33; transformers.pdf
@@ -8440,147 +8424,147 @@ AI</h2>
 <p><strong>Question.</strong> What is <strong>Generative AI</strong>?
 Which of the models covered in the course are <strong>generative
 models</strong>?</p>
-<p><strong>What it’s really testing.</strong> (1) A clear definition: a
-model that learns the data distribution and creates <em>new</em>
-samples. (2) Correct sorting of the course’s models into generative and
-not generative, with <em>how</em> each one generates. Course topics:
-Week 1 (intro), Week 8 (Transformers), Week 9 (PGMs), Week 10
-(VAEs).</p>
-<div class="callout plain">
-<p><strong>What the words mean (from zero)</strong></p>
-<ul>
-<li><strong>Probability distribution of the data</strong>: a description
-of which examples are likely and which are not. For example, which pixel
-patterns look like a real face and which look like noise.</li>
-<li><strong>Generative model</strong>: a model that learns this
-distribution, so it can <em>make new examples</em> that look like the
-training data. Like a forger who has studied so many paintings that they
-can paint a new one “in the style of”.</li>
-<li><strong>Discriminative model</strong>: a model that only learns to
-<em>tell groups apart</em> (cat or dog). It can say “cat”, but it cannot
-draw a cat.</li>
-<li><strong>Sampling</strong>: picking one random example from a
-distribution, like rolling a weighted die.</li>
-<li><strong>Latent variable z</strong>: a hidden short code the model
-uses to describe an example. Like a one-line summary of a whole
-picture.</li>
-<li><strong>Prior</strong>: the distribution you pick the code z from
-<em>before</em> seeing any data. In a VAE this is the standard bell
-curve (written N(0, I)).</li>
-<li><strong>Foundation model</strong>: a very large model trained first
-on huge amounts of mostly unlabelled data, then adapted to many tasks
-(GPT, Gemini).</li>
-<li><strong>Self-supervised learning</strong>: the “right answer” comes
-from the data itself. For example, hide the next word and ask the model
-to guess it.</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> What kind of AI <em>makes new
+things</em>, and which models from the course can do that? Answer in two
+parts: a definition, then a list of models.</p>
+<p><strong>The big picture (everyday example):</strong></p>
+<p>Imagine an art student who has studied thousands of paintings.</p>
+<p>After a while, they know what a “real-looking” painting is like.</p>
+<p>Now they can paint a brand-new one in the same style.</p>
+<p>A different student only learned to <em>sort</em> paintings: “this is
+a Monet, that is a Picasso”.</p>
+<p>That second student can name a painting, but cannot paint one.</p>
+<p>Generative AI is the first student. The whole answer is about who in
+the course can paint, and how.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>What Generative AI is</strong></p>
+<p><strong>(1) What Generative AI is</strong></p>
 <ul>
-<li><strong>Creates new content.</strong> Generative AI is the part of
-deep learning whose models <em>make new things</em>: text, images,
-audio, video. Other models only sort things into groups or predict a
-number. In the course picture of circles inside circles, it is the
-innermost one: AI contains ML, ML contains DL, DL contains Generative
-AI.</li>
-<li><strong>Learns the data distribution.</strong> The model learns
-(roughly) which data is likely, i.e. the probability distribution that
-produced the training data. It can also learn this given some context,
-e.g. “what is likely after these words”.</li>
-<li><strong>Then samples from it.</strong> To create something, it draws
-a random example from what it learned. The result has “the same
-properties as the training data” but is new. Like a cook who has tasted
-thousands of soups and can now invent a new soup that still tastes like
-soup.</li>
-<li><strong>Generative vs discriminative.</strong> A normal classifier
-(e.g. a CNN that says “cat”) only learns “which label fits this input”.
-It cannot produce a new input. A generative model can.</li>
+<li><strong>Generative AI</strong> = AI that <em>makes new content</em>:
+text, images, sound, video. Other models only sort things into groups or
+predict a number.</li>
+<li><strong>Where it sits</strong> = the course draws circles inside
+circles. AI holds machine learning (ML). ML holds deep learning (DL). DL
+holds Generative AI, the smallest circle.</li>
+<li><strong>Learns the data distribution</strong> = the model learns
+which examples are likely and which are not. For example, which pixel
+patterns look like a real face and which look like noise. This is the
+student learning what real paintings look like. It can also learn this
+given some context, like “which word is likely after these words”.</li>
+<li><strong>Then samples from it</strong> = to make something, it picks
+one random example from what it learned. Like rolling a loaded die. The
+result has “the same properties as the training data”, but it is new.
+This is the student painting a new picture.</li>
+<li><strong>Generative vs discriminative</strong> = a
+<strong>discriminative</strong> model only learns to tell groups apart.
+A CNN that says “cat” is one. It cannot make a new cat picture. A
+<strong>generative</strong> model can. These are our two students.</li>
 </ul>
-<p><strong>Which course models are generative, and how they
-generate</strong></p>
+<p><strong>(2) Which course models are generative, and how they make
+things</strong></p>
 <ul>
-<li><strong>Variational autoencoder (VAE), Week 10.</strong> The encoder
-turns an input into a fuzzy code; the decoder turns a code back into
-data. To make something new: pick a random code z from the bell curve
-(the prior), feed it to the decoder, and the decoder produces a new
-example. Like a summary-to-book machine: hand it a random summary and it
-writes a new book.</li>
-<li><strong>Decoder (GPT-style) Transformer, Week 8.</strong> It learns
-“how likely is each next word, given the words so far”. It picks the
-next word by sampling, adds it to the text, and repeats. This is how
-ChatGPT writes (“GPT” = Generative Pre-trained Transformer).</li>
+<li><strong>Variational autoencoder (VAE), Week 10</strong> = a
+squeeze-and-rebuild network. The <strong>encoder</strong> squeezes an
+input into a short, slightly fuzzy code. The <strong>decoder</strong>
+rebuilds data from a code. To make something new: pick a random code
+from a bell curve. This bell curve is called the <strong>prior</strong>:
+where codes are picked from before seeing any data. Feed that code to
+the decoder. Out comes a new example. Like handing the student a random
+one-line idea and getting a full painting back.</li>
+<li><strong>Decoder (GPT-style) Transformer, Week 8</strong> = a text
+writer. It learns how likely each next word is, given the words so far.
+It picks the next word at random, using those chances. It adds the word
+to the text and repeats. This is how ChatGPT writes. “GPT” means
+Generative Pre-trained Transformer.</li>
 <li><strong>Bayesian networks / probabilistic graphical models (PGMs),
-Week 9.</strong> They describe the full joint distribution of all the
-variables. You can make new cases by <strong>ancestral
-sampling</strong>: draw the parent variables first, then the children
-given their parents. The lecture lists “generative approach” as an
-advantage of Bayesian networks. Sequence models such as HMMs (hidden
-Markov models) also belong here.</li>
-<li><strong>Multimodal VAEs (optional lecture).</strong> They generate
-<em>across</em> data types, e.g. create a face image from a text
+Week 9</strong> = a chance map of how many things depend on each other.
+It covers all the things together, not just one. You make new cases by
+<strong>ancestral sampling</strong> = pick the “parent” things first,
+then the “children” based on their parents. The lecture lists
+“generative approach” as a plus of Bayesian networks. Sequence models
+such as HMMs (hidden Markov models) also belong here.</li>
+<li><strong>Multimodal VAEs (optional lecture)</strong> = they make one
+type of data from another. For example, a face picture from a text
 description.</li>
-<li><strong>RNNs</strong> can be used to generate, e.g. the
-“one-to-many” music-generation example, or predicting the next
-word.</li>
-<li><strong>GANs</strong> are named in the intro lecture as generative
-image models, but they are not taught in detail.</li>
+<li><strong>RNNs</strong> = can also make things. Examples: the
+“one-to-many” music-making example, or guessing the next word.</li>
+<li><strong>GANs</strong> = named in the intro lecture as picture-making
+models. They are not taught in detail.</li>
 </ul>
-<p><strong>What is NOT generative</strong></p>
+<p><strong>(3) What is NOT generative</strong></p>
 <ul>
-<li><strong>Plain (standard) autoencoder.</strong> Its code is fixed
-(deterministic) and there is no prior to draw codes from. So it can only
-rebuild inputs it is given; it cannot reliably make new ones.</li>
-<li><strong>CNN / feed-forward classifiers and regressors.</strong> They
-only predict a label or a number.</li>
-<li><strong>Encoder-only Transformers such as BERT.</strong> They turn
-text into representations used for classification; they do not write new
-text.</li>
+<li><strong>Plain (standard) autoencoder</strong> = the same
+squeeze-and-rebuild network, but without the bell curve. Its code is
+fixed, not fuzzy, and there is no prior to pick codes from. So it can
+only rebuild inputs it is given. It cannot reliably make new ones.</li>
+<li><strong>Why it fails at making things</strong> = its codes are
+scattered, with big empty gaps between them. A random code often lands
+in a gap. Then the decoder gives garbage.</li>
+<li><strong>Why a VAE works instead</strong> = the VAE has an extra
+training rule, the <strong>KL term</strong>. It pulls all codes into one
+neat bell-curve cloud. That fills the gaps, so a random code gives a
+sensible result.</li>
+<li><strong>CNN and feed-forward classifiers or regressors</strong> =
+they only predict a label or a number. They are the sorting
+student.</li>
+<li><strong>Encoder-only Transformers such as BERT</strong> = they turn
+text into number-descriptions used for sorting text. They do not write
+new text.</li>
 </ul>
-<p><strong>Example and impact</strong></p>
+<p><strong>(4) Example and impact</strong></p>
 <ul>
-<li><strong>Foundation models.</strong> Since about 2020, large models
-(GPT, Gemini, DALL-E, Stable Diffusion) have made generative AI the main
-trend, producing text, images, audio and video.</li>
+<li><strong>Foundation models</strong> = very large models trained first
+on huge amounts of mostly unlabelled data. Then they are adapted to many
+tasks. Examples: GPT, Gemini, DALL-E, Stable Diffusion.</li>
+<li><strong>Main trend since about 2020</strong> = these models made
+generative AI the big thing. They produce text, images, sound and
+video.</li>
 </ul>
-<p><strong>Limitation</strong></p>
+<p><strong>(5) Limitations</strong></p>
 <ul>
-<li><strong>Hallucination.</strong> Generated content can be wrong but
-sound convincing.</li>
-<li><strong>Cost and risks.</strong> The models need enormous amounts of
-data and computing power, and they raise worries about bias, misuse and
+<li><strong>Hallucination</strong> = the output can be wrong but sound
+sure of itself.</li>
+<li><strong>Cost and risks</strong> = they need huge amounts of data and
+computer power. They also raise worries about bias, misuse and
 privacy.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Definition: creates new content, learns the data distribution, then
-samples from it (≈3 pts)</li>
-<li>Generative vs discriminative contrast (part of the definition
-points)</li>
-<li>VAE: sample z from N(0, I), pass through decoder (≈2 pts)</li>
-<li>Decoder Transformer / GPT: sample next token, append, repeat (≈2
-pts)</li>
+<li>Definition: makes new content; learns which data is likely; then
+picks new examples at random (≈3 pts)</li>
+<li>Generative vs discriminative: making vs only sorting (part of the
+definition points)</li>
+<li>VAE: pick a random code from the bell curve, pass it through the
+decoder (≈2 pts)</li>
+<li>Decoder Transformer / GPT: pick the next word at random, add it,
+repeat (≈2 pts)</li>
 <li>A third family: Bayesian network / PGM (ancestral sampling),
 multimodal VAE, RNN or GAN (≈1 pt)</li>
-<li>NOT generative: plain autoencoder, CNN/FNN classifiers, BERT (≈1
-pt)</li>
-<li>Example (GPT, DALL-E…) and a limitation (hallucination, cost, bias)
-(≈1 pt)</li>
+<li>NOT generative: plain autoencoder (and why: gaps between codes),
+CNN/feed-forward classifiers, BERT (≈1 pt)</li>
+<li>An example (GPT, DALL-E…) and a limitation (hallucination, cost,
+bias) (≈1 pt)</li>
 </ol>
-<p><strong>Beyond the minimum.</strong></p>
+<p><strong>If you want to write it more formally:</strong></p>
 <ul>
-<li>Say <em>why</em> a plain autoencoder is a bad generator: its code
-space has “holes”, so a random code decodes into garbage.</li>
-<li>The VAE’s KL term pulls all codes towards the bell curve N(0, I).
-That fills the holes, so a random code gives a sensible output.</li>
+<li>A generative model learns <span class="math inline">\(p(x)\)</span>,
+or <span class="math inline">\(p(x \mid \text{context})\)</span>. In
+words: it learns how likely each possible example is.</li>
+<li>VAE: draw <span class="math inline">\(z \sim \mathcal{N}(0,
+I)\)</span>, then output <span class="math inline">\(\hat x =
+\text{decoder}(z)\)</span>. In words: pick a random code from the bell
+curve and decode it.</li>
+<li>GPT: draw <span class="math inline">\(w_{t} \sim p(w_t \mid w_1,
+\dots, w_{t-1})\)</span>, append, repeat. In words: pick the next word
+using its chance given the words so far.</li>
 </ul>
 <p><strong>Common traps.</strong></p>
 <ul>
-<li>Writing “autoencoders” without saying <em>variational</em>.</li>
+<li>Writing “autoencoders” without saying <em>variational</em>. A plain
+autoencoder is not generative.</li>
 <li>Giving only a definition and no models. The question has two
 parts.</li>
-<li>Naming GPT without saying it generates by sampling the next
-token.</li>
+<li>Naming GPT without saying it makes text by picking the next word at
+random.</li>
 </ul>
 <p><em>Source: introduction-DL.pdf p.19, p.32, p.39–40; autoencoders.pdf
 p.4–6, p.22–30, p.44; transformers.pdf p.38–41; pgm.pdf p.12, p.33,
@@ -8764,112 +8748,116 @@ Lab6-2 solution.ipynb cells 12–14; regularization.pdf p.38–40</em></p>
 Transfer learning</h2>
 <p><strong>Question.</strong> What is <strong>transfer
 learning</strong>? Provide an example.</p>
-<p><strong>What it’s really testing.</strong> The definition, the two
-ways to do it (feature extraction vs fine-tuning), and a
-<em>concrete</em> example. This question appeared word for word on Fall
-2024 as well. Course topics: Weeks 4 and 6.</p>
-<div class="callout plain">
-<p><strong>What the words mean (from zero)</strong></p>
-<ul>
-<li><strong>Pre-trained model</strong>: a network already trained on a
-big dataset (for example ImageNet, about 14 million labelled
-pictures).</li>
-<li><strong>Transfer learning</strong>: reusing that trained network for
-a <em>new, related</em> task where you have little data. Like a pianist
-learning the organ: much of the skill carries over.</li>
-<li><strong>Feature extraction</strong>: keep the pre-trained layers
-exactly as they are (“frozen”) and train only a small new output part on
-top.</li>
-<li><strong>Fine-tuning</strong>: also let some of the deeper
-pre-trained layers change a little, using a <em>small</em> learning rate
-(small steps).</li>
-<li><strong>Freeze</strong>: mark layers as “not trainable”, so their
-weights stay fixed.</li>
-<li><strong>Inductive bias</strong>: a built-in assumption that helps a
-model do well on new data. Here the assumption is that both tasks share
-basic structure (edges, textures).</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> What does it mean to reuse a
+network trained on one job for a new job? Give the definition, the two
+ways to do it, and a real example.</p>
+<p><strong>The big picture (everyday example):</strong></p>
+<p>Imagine a cook who trained for years in Italian food.</p>
+<p>Now they switch to French food.</p>
+<p>They don’t start from zero. Their knife skills and feel for heat
+carry over.</p>
+<p>They only need to learn the new recipes.</p>
+<p>Transfer learning does the same with a network: keep the general
+skills, learn only the new part.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>What transfer learning is</strong></p>
+<p><strong>(1) What transfer learning is</strong></p>
 <ul>
-<li><strong>Reuse a pre-trained model.</strong> Take a model already
-trained on a large, related task and use it as the starting point for
-your new task, instead of starting from random weights.</li>
-<li><strong>Why it works: general features.</strong> The early layers of
-a deep network learn general things (edges, textures, shapes) that help
-in many tasks. Only the later, task-specific layers need to change. Like
-a cook who moves from Italian to French food: knife skills transfer,
-only the recipes are new.</li>
+<li><strong>Pre-trained model</strong> = a network already trained on a
+big dataset. For example ImageNet, about 14 million labelled pictures.
+This is the Italian-trained cook.</li>
+<li><strong>Transfer learning</strong> = take that trained model and use
+it as the starting point for a <em>new, related</em> task. You don’t
+start from random weights (the network’s adjustable numbers). It helps
+most when the new task has little data.</li>
+<li><strong>Why it works: general features</strong> = the early layers
+learn general things: edges, textures, shapes. These help in many tasks.
+Only the later layers are specific to the old task. Only they need to
+change. Edges and textures are the knife skills; the last layers are the
+recipes.</li>
 </ul>
-<p><strong>How it is done (two ways)</strong></p>
+<p><strong>(2) How it is done (two ways)</strong></p>
 <ul>
-<li><strong>Feature extraction.</strong> Freeze the pre-trained
-convolutional base and train only a new classification head on top (for
-example global average pooling → Dense layer → output).</li>
-<li><strong>Fine-tuning.</strong> Afterwards, unfreeze some of the
-deepest layers and keep training with a <strong>small learning
-rate</strong> (for example <span class="math inline">\(10^{-5}\)</span>,
-i.e. 0.00001). Small steps adjust the useful features without destroying
-them.</li>
-<li><strong>Re-compile in Keras.</strong> After changing which layers
+<li><strong>Feature extraction</strong> = keep the pre-trained layers
+exactly as they are. Train only a small new output part on top. That new
+part is called the <strong>head</strong>. For example: global average
+pooling, then a Dense layer, then the output. The cook keeps all old
+skills and only learns new recipes.</li>
+<li><strong>Freeze</strong> = mark layers as “not trainable”. Their
+weights stay fixed during training. In feature extraction, the whole
+pre-trained convolutional base is frozen.</li>
+<li><strong>Fine-tuning</strong> = after that, unfreeze some of the
+deepest pre-trained layers. Keep training with a <strong>small learning
+rate</strong>. That means tiny steps, for example 0.00001. Tiny steps
+adjust the useful features without wrecking them. The cook slightly
+adapts some habits, carefully.</li>
+<li><strong>Re-compile in Keras</strong> = after you change which layers
 are trainable, you must re-compile the model.</li>
 </ul>
-<p><strong>Examples</strong></p>
+<p><strong>(3) Examples</strong></p>
 <ul>
 <li><strong>Lecture example: melanoma (skin cancer) detection (Esteva et
-al., 2017).</strong> A CNN was first trained on <strong>1.28 million
-everyday-object images</strong>. It was then <strong>fine-tuned on
-129,000 skin-lesion images</strong> with 2 classes, labels from biopsy,
-about 25 million parameters. Source task: everyday objects. Target task:
-skin cancer.</li>
-<li><strong>Lab example: ships.</strong> ResNet50 pre-trained on
-ImageNet, loaded without its top layer (<code>include_top=False</code>)
-and frozen (<code>base_model.trainable = False</code>). A new
-<code>Dense(1, sigmoid)</code> output is added to classify satellite
-tiles as ship / no ship.</li>
+al., 2017)</strong> = a CNN was first trained on <strong>1.28 million
+everyday-object pictures</strong>. Then it was <strong>fine-tuned on
+129,000 skin pictures</strong>. It had 2 classes. The labels came from
+biopsies (lab tests of the skin). The model had about 25 million
+weights. Old task: everyday objects. New task: skin cancer.</li>
+<li><strong>Lab example: ships</strong> = ResNet50, pre-trained on
+ImageNet. It is loaded without its top layer
+(<code>include_top=False</code>). It is frozen
+(<code>base_model.trainable = False</code>). A new
+<code>Dense(1, sigmoid)</code> output is added. It sorts satellite tiles
+into ship / no ship.</li>
 </ul>
-<p><strong>Advantages</strong></p>
+<p><strong>(4) Advantages</strong></p>
 <ul>
-<li><strong>Less data, less compute.</strong> Needs far fewer labelled
-examples and less computing power, trains faster, and often generalises
-better.</li>
-<li><strong>Inductive bias.</strong> The regularization lecture treats
-it as an inductive bias: we assume the two tasks share structure.</li>
+<li><strong>Less data, less computing</strong> = it needs far fewer
+labelled examples and less computer power. It trains faster.</li>
+<li><strong>Works better on new data</strong> = it often does better on
+pictures it has never seen.</li>
+<li><strong>Inductive bias</strong> = a built-in assumption that helps
+the model on new data. The regularization lecture treats transfer
+learning this way. The assumption: both tasks share basic structure,
+like edges and textures.</li>
 </ul>
-<p><strong>Limitations</strong></p>
+<p><strong>(5) Limitations</strong></p>
 <ul>
-<li><strong>Very different domains.</strong> If the original task and
-the new task are very different, the transferred features may not help,
-or may even hurt.</li>
-<li><strong>Same pre-processing.</strong> Inputs must be prepared the
-way the original model expects (e.g. size 224×224, using
-<code>preprocess_input</code>).</li>
+<li><strong>Very different tasks</strong> = if the old and new tasks are
+very different, the carried-over features may not help. They may even
+hurt. An Italian cook’s skills help less in a sushi bar.</li>
+<li><strong>Same preparation of inputs</strong> = inputs must be
+prepared the way the original model expects. For example, size 224×224,
+using <code>preprocess_input</code>.</li>
+</ul>
+<p><strong>(6) Not only pictures</strong></p>
+<ul>
+<li><strong>BERT</strong> = a text model. It is first trained on
+unlabelled text by guessing hidden (“masked”) words. Then it is
+fine-tuned with a new output layer to sort text into classes.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Definition: model pre-trained on task A, reused as starting point
+<li>Definition: model trained on task A, reused as the starting point
 for task B (≈3 pts)</li>
 <li>Why: early layers learn general features (edges, textures)</li>
-<li>Feature extraction: freeze base, train new head (≈3 pts with point
-4)</li>
-<li>Fine-tuning: unfreeze deepest layers, small learning rate;
+<li>Feature extraction: freeze the base, train a new head (≈3 pts with
+point 4)</li>
+<li>Fine-tuning: unfreeze the deepest layers, small learning rate;
 re-compile</li>
-<li>Concrete example naming source and target task: melanoma (1.28M →
-129k images) or ResNet50 → ships (≈3 pts)</li>
-<li>One advantage (less data, faster) or limitation (domain gap,
-pre-processing) (≈1 pt)</li>
+<li>A real example naming the old and new task: melanoma (1.28 million →
+129,000 pictures) or ResNet50 → ships (≈3 pts)</li>
+<li>One advantage (less data, faster) or limitation (very different
+tasks, input preparation) (≈1 pt)</li>
 </ol>
-<p><strong>Beyond the minimum.</strong></p>
+<p><strong>If you want to write it more formally:</strong></p>
 <ul>
-<li>Transfer learning is not only for images. BERT is pre-trained on
-unlabelled text (by guessing hidden “masked” words) and then fine-tuned
-with a new output layer for classification.</li>
+<li>Fine-tune with learning rate <span class="math inline">\(\eta =
+10^{-5}\)</span>. In words: take very small training steps so the
+pre-trained features are only nudged.</li>
 </ul>
 <p><strong>Common traps.</strong></p>
 <ul>
-<li>An example with no source task (“we use ResNet”) does not show the
-<em>transfer</em>.</li>
+<li>An example with no old task (“we use ResNet”) does not show the
+<em>transfer</em>. Say where it came from and where it went.</li>
 <li>Mixing it up with multi-task learning. Multi-task means training on
 several tasks <em>at the same time</em>.</li>
 </ul>
@@ -8881,109 +8869,113 @@ transformers.pdf p.42–45</em></p>
 Multimodal learning</h2>
 <p><strong>Question.</strong> What is <strong>multimodal
 learning</strong>? Provide an example.</p>
-<p><strong>What it’s really testing.</strong> The definition (several
-kinds of data about the same object → one shared representation), how it
-is done, and an example. Also repeated word for word from Fall 2024.
-Course topic: Week 10 optional lecture on multimodal VAEs, plus the Week
-1 intro.</p>
-<div class="callout plain">
-<p><strong>What the words mean (from zero)</strong></p>
-<ul>
-<li><strong>Modality</strong>: one <em>type</em> of data: pictures,
-text, sound, numbers in a table, or sensor signals.</li>
-<li><strong>Multimodal learning</strong>: learning from <em>several data
-types that describe the same thing</em> (for example a company’s
-accounting numbers <em>and</em> the text of its annual report). A doctor
-who looks at the X-ray <em>and</em> reads the patient notes is doing the
-same.</li>
-<li><strong>Representation</strong>: the list of numbers the network
-builds to describe the input.</li>
-<li><strong>Joint representation</strong>: all data types are mapped
-into <em>one</em> shared space.</li>
-<li><strong>Coordinated representation</strong>: each data type keeps
-its own space, but the spaces are linked to each other.</li>
-<li><strong>Missing modality</strong>: one data type is not available
-for some cases (for example, no report text for a small company).</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> What does it mean to learn from
+several <em>types</em> of data about the same thing? Give the
+definition, how it is done, and a real example.</p>
+<p><strong>The big picture (everyday example):</strong></p>
+<p>Imagine a doctor checking a patient.</p>
+<p>They look at the X-ray <em>and</em> read the patient’s notes.</p>
+<p>Each one tells only part of the story.</p>
+<p>Together, they give a much better picture than either alone.</p>
+<p>Multimodal learning is that doctor: one model that uses several types
+of data at once.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>What multimodal learning is</strong></p>
+<p><strong>(1) What multimodal learning is</strong></p>
 <ul>
-<li><strong>Several modalities of the same object.</strong> Multimodal
-learning (MML) uses different types of data about the same thing (text,
-images, audio, tables).</li>
-<li><strong>Shared representation.</strong> It combines them into one
-shared description (a code z built from all the inputs together), then
-uses it to predict or to generate.</li>
-<li><strong>Why: complementary information.</strong> Each data type
-tells part of the story. Together they can predict better than any one
-alone. Like judging a film from both the picture and the sound.</li>
+<li><strong>Modality</strong> = one <em>type</em> of data. For example
+pictures, text, sound, numbers in a table, or sensor signals. The X-ray
+is one modality; the notes are another.</li>
+<li><strong>Multimodal learning (MML)</strong> = learning from
+<em>several data types that describe the same thing</em>. For example, a
+company’s accounting numbers <em>and</em> the text of its annual
+report.</li>
+<li><strong>Shared representation</strong> = one shared description, as
+a list of numbers. The model builds one code, called z, from all the
+inputs together. Then it uses that code to predict or to make new data.
+This is the doctor’s overall view of the patient.</li>
+<li><strong>Why: complementary information</strong> = each data type
+tells part of the story. Together they predict better than any one
+alone.</li>
 </ul>
-<p><strong>How it is done</strong></p>
+<p><strong>(2) How it is done</strong></p>
 <ul>
-<li><strong>Joint representation.</strong> Put all data types into one
-common space.</li>
-<li><strong>Coordinated representation.</strong> Keep separate spaces
-for each type, but link them. Modern models combine both ideas.</li>
-<li><strong>Fusion setting.</strong> All data types are available both
-in training and in testing.</li>
-<li><strong>Cross-modality setting.</strong> Some data types are missing
-at test time, and the model must still work.</li>
+<li><strong>Joint representation</strong> = all data types are put into
+<em>one</em> common space. One shared list of numbers for
+everything.</li>
+<li><strong>Coordinated representation</strong> = each data type keeps
+its own space. But the spaces are linked to each other. Modern models
+mix both ideas.</li>
+<li><strong>Fusion setting</strong> = all data types are there, both in
+training and in testing. The doctor always has both the X-ray and the
+notes.</li>
+<li><strong>Cross-modality setting (missing modality)</strong> = some
+data types are missing at test time. The model must still work. Like the
+doctor having the notes but no X-ray.</li>
 </ul>
-<p><strong>Examples</strong></p>
+<p><strong>(3) Examples</strong></p>
 <ul>
-<li><strong>Course example: bankruptcy prediction for US firms.</strong>
-Data types: accounting and market numbers, plus the text of the
-Management Discussion &amp; Analysis (MDA) section of the annual report.
-A multimodal VAE (called CMMD) learned one shared code z from both.</li>
-<li><strong>Result.</strong> It reached a 1-year AUC of
-<strong>0.9315</strong>, the best of all benchmarks (random forest:
-0.9251). AUC (area under the ROC curve) is a score from 0.5 (guessing)
-to 1 (perfect) for how well the model ranks failing firms above healthy
-ones.</li>
-<li><strong>Works with missing text.</strong> It still works for firms
+<li><strong>Course example: bankruptcy prediction for US firms</strong>
+= two data types. One: accounting and market numbers. Two: the text of
+the Management Discussion &amp; Analysis (MDA) part of the annual
+report. A multimodal VAE, called CMMD, learned one shared code z from
+both.</li>
+<li><strong>Result</strong> = it reached a 1-year AUC of
+<strong>0.9315</strong>. That was the best of all compared models
+(random forest: 0.9251). <strong>AUC</strong> (area under the ROC curve)
+= a score from 0.5 (pure guessing) to 1 (perfect). It shows how well the
+model ranks failing firms above healthy ones.</li>
+<li><strong>Works with missing text</strong> = it still works for firms
 whose MDA text is missing.</li>
-<li><strong>Second example: generating across types.</strong> Multimodal
-VAEs can create a face image from a text description: turn the text into
-a code z, then decode that code into an image. Large models such as
-GPT-4o and Gemini are multimodal AI.</li>
+<li><strong>Second example: making one type from another</strong> =
+multimodal VAEs can create a face picture from a text description. Turn
+the text into a code z, then decode that code into a picture. Large
+models such as GPT-4o and Gemini are multimodal AI.</li>
 </ul>
-<p><strong>Advantages</strong></p>
+<p><strong>(4) Advantages</strong></p>
 <ul>
-<li><strong>Richer information</strong>, <strong>robust when one data
-type is missing</strong>, and <strong>can generate one type from
-another</strong> (text → image).</li>
+<li><strong>Richer information</strong> = more sides of the same
+thing.</li>
+<li><strong>Robust when one type is missing</strong> = it still works
+with only part of the data.</li>
+<li><strong>Can make one type from another</strong> = for example text →
+picture.</li>
 </ul>
-<p><strong>Limitations</strong></p>
+<p><strong>(5) Limitations</strong></p>
 <ul>
-<li><strong>Scales badly with many types.</strong> A product-of-experts
-VAE combines the single-type encoders by multiplying their
-distributions. With M data types it needs <span class="math inline">\(2^M - 1\)</span> subset combinations (every
-non-empty group of types). So 3 types need 7, 10 types need 1,023.</li>
-<li><strong>Alignment.</strong> The data types must be matched to the
-same object (this text belongs to this firm).</li>
-<li><strong>Missing data</strong> must be handled.</li>
+<li><strong>Grows badly with many data types</strong> = one design, the
+“product-of-experts” VAE, has one small encoder per data type. Each
+encoder is an “expert” giving its own guess about the code. It combines
+the guesses by multiplying them together. It must handle every non-empty
+group of data types. 3 types need 7 groups. 10 types need 1,023
+groups.</li>
+<li><strong>Missing type is easy here</strong> = if one data type is
+missing, its expert is simply left out.</li>
+<li><strong>Alignment</strong> = the data must be matched to the same
+thing. This text must belong to this firm.</li>
+<li><strong>Missing data</strong> = it must be handled somehow.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Definition: several modalities of the same object → one shared
-representation, used to predict or generate (≈3 pts)</li>
-<li>Why: modalities give complementary information</li>
-<li>Mechanism: joint vs coordinated; fusion vs missing modality
+<li>Definition: several data types about the same thing → one shared
+description, used to predict or make new data (≈3 pts)</li>
+<li>Why: the data types give complementary information</li>
+<li>How: joint vs coordinated; fusion vs missing data type
 (cross-modality) (≈3 pts)</li>
-<li>Concrete example with the modalities named: bankruptcy (numbers +
-MDA text, AUC 0.9315), or text → face image (≈3 pts)</li>
-<li>One advantage (richer info, robust to missing data) or limitation
-(<span class="math inline">\(2^M - 1\)</span> subsets, alignment) (≈1
-pt)</li>
+<li>A real example with the data types named: bankruptcy (numbers + MDA
+text, AUC 0.9315), or text → face picture (≈3 pts)</li>
+<li>One advantage (richer info, works when data is missing) or
+limitation (number of groups explodes, alignment) (≈1 pt)</li>
 </ol>
-<p><strong>Beyond the minimum.</strong></p>
+<p><strong>If you want to write it more formally:</strong></p>
 <ul>
-<li>Product-of-experts formula: <span class="math inline">\(p(z\mid
-x_1,\dots,x_M)\propto p(z)\prod_i q(z\mid x_i)\)</span>. In words: the
-code’s distribution given all the data is proportional to (∝) the prior
-times the product of each single-type encoder’s guess. So if one data
-type is missing, its “expert” is simply left out of the product.</li>
+<li>With <span class="math inline">\(M\)</span> data types, a
+product-of-experts VAE needs <span class="math inline">\(2^M -
+1\)</span> subset combinations. In words: every non-empty group of
+types, so 3 types give 7.</li>
+<li><span class="math inline">\(p(z\mid x_1,\dots,x_M)\propto
+p(z)\prod_i q(z\mid x_i)\)</span>. In words: the code given all the data
+is proportional to the prior times each single-type encoder’s guess
+multiplied together; a missing type’s guess is just left out.</li>
 </ul>
 <p><strong>Common traps.</strong></p>
 <ul>
