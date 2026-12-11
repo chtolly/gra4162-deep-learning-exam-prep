@@ -1966,191 +1966,157 @@ deep-feedforward-networks.pdf p.26–28.</em></p>
 <p><strong>Question.</strong> Describe the similarities and differences
 in the role of the encoder and the decoder in autoencoders and VAEs.
 Which of the two models is used in generative modelling and how?</p>
-<p><strong>What it’s really testing.</strong> A side-by-side comparison
-of the two models (what each half outputs, what loss is used) plus the
-generation recipe for the VAE. Course topic: Week 10, Autoencoders and
-VAEs.</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
+<p><strong>In one sentence:</strong> How are the “squeeze” half and the
+“rebuild” half alike and different in the two models, and which model
+can make brand-new things?</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Think of two friends passing on a long story.</p>
 <ul>
-<li><strong>Autoencoder (AE)</strong>: a network that learns to copy its
-input to its output, but has to squeeze it through a narrow middle layer
-on the way. Like summarising a book into one page, then rewriting the
-book from that page.</li>
-<li><strong>Encoder</strong>: the first half. It turns the input (call
-it x) into a short code (call it z). <strong>Decoder</strong>: the
-second half. It turns the code back into a copy of the input, the
-<strong>reconstruction</strong>.</li>
-<li><strong>Code / latent variable / latent space</strong>: the short
-summary in the middle. The “latent space” is the set of all possible
-codes, like a map where every point is one possible summary.</li>
-<li><strong>Bottleneck</strong>: the narrow middle layer. Because it is
-small, the network is forced to keep only the important
-information.</li>
-<li><strong>Deterministic</strong>: same input, always exactly the same
-output. <strong>Probabilistic</strong>: the output is a range of
-possibilities you can draw random samples from.</li>
-<li><strong>Gaussian (normal) distribution</strong>: the bell curve. It
-is described by two numbers: the <strong>mean</strong> <span class="math inline">\(\mu\)</span> (where the centre is) and the
-<strong>variance</strong> <span class="math inline">\(\sigma^2\)</span>
-(how wide it is).</li>
-<li><strong>VAE (variational autoencoder)</strong>: an autoencoder whose
-encoder does not give one code, but a bell curve of possible codes (a
-mean and a variance).</li>
-<li><strong>Prior</strong> <span class="math inline">\(\mathcal{N}(\mathbf{0}, I)\)</span>: the “standard
-bell curve”, centred at 0 with spread 1. It is the shape we want all the
-codes to follow.</li>
-<li><strong>KL divergence</strong>: a number that measures how different
-two distributions are. It is 0 if they are identical.</li>
-<li><strong>ELBO</strong>: the VAE’s training goal = a reconstruction
-part minus a KL part. Training makes it as large as possible.</li>
-<li><strong><span class="math inline">\(\phi\)</span> and <span class="math inline">\(\theta\)</span></strong>: short names for all the
-weights of the encoder (<span class="math inline">\(\phi\)</span>) and
-of the decoder (<span class="math inline">\(\theta\)</span>). The symbol
-<strong><span class="math inline">\(\sim\)</span></strong> reads “is
-drawn at random from”.</li>
-<li><strong>Reparametrization trick</strong>: instead of drawing the
-code directly, draw a random number <span class="math inline">\(\epsilon\)</span> from the standard bell curve,
-then compute code = mean + spread × <span class="math inline">\(\epsilon\)</span>. This keeps the randomness
-“outside”, so training can still send learning signals back through the
-sampling step.</li>
-<li><strong>Generative model</strong>: a model that can create new data
-that looks like the training data.</li>
+<li>Friend 1 squeezes the story into a short note.</li>
+<li>Friend 2 reads only the note and retells the whole story.</li>
 </ul>
-</div>
+<p>A normal autoencoder writes one exact note every time. A VAE writes a
+“rough area” note instead, like “somewhere around here”. Because all the
+VAE notes live in one tidy pile, you can grab a random note and get a
+brand-new story.</p>
 <p><strong>The answer, explained simply</strong></p>
-<p><strong>Similarities</strong></p>
+<p><strong>Part 1: What both models share</strong></p>
 <ul>
-<li><strong>Encoder → short code.</strong> In both models the encoder
-squeezes the input into a smaller latent code.</li>
-<li><strong>Decoder → reconstruction.</strong> In both, the decoder
-turns the code back into something that looks like the input.</li>
-<li><strong>Trained together.</strong> Both halves are trained jointly,
-and the decoder’s output is compared with the original input.</li>
-<li><strong>Same building blocks.</strong> Encoder and decoder are
-usually mirror images of each other and can be MLPs, CNNs, RNNs or
-transformers.</li>
-<li><strong>Bottleneck.</strong> In both, the narrow middle forces a
-compressed, useful summary.</li>
+<li><strong>Autoencoder (AE)</strong> = a network that learns to copy
+its input to its output. It must squeeze the input through a narrow
+middle on the way. Like the two friends and the short note.</li>
+<li><strong>Encoder</strong> = the first half, the squeezing friend. In
+both models it turns the input into a short code.</li>
+<li><strong>Code (also called latent code)</strong> = the short note in
+the middle. “Latent” just means hidden, in-between.</li>
+<li><strong>Decoder</strong> = the second half, the retelling friend. In
+both models it turns the code back into something like the input.</li>
+<li><strong>Reconstruction</strong> = the rebuilt copy that the decoder
+produces. It’s the retold story.</li>
+<li><strong>Trained together</strong> = both halves learn at the same
+time. The rebuilt copy is compared with the original input.</li>
+<li><strong>Same building blocks</strong> = both halves are usually
+mirror images of each other. They can be any common network type: MLPs,
+CNNs, RNNs or transformers.</li>
+<li><strong>Bottleneck</strong> = the narrow middle. Because the note is
+short, only the important parts of the story fit. This is true in both
+models.</li>
 </ul>
-<p><strong>Differences</strong></p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th></th>
-<th>Autoencoder (AE)</th>
-<th>VAE</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Encoder</td>
-<td><strong>deterministic</strong>: gives one fixed code</td>
-<td><strong>probabilistic</strong>: gives a mean and a variance of a
-bell curve</td>
-</tr>
-<tr>
-<td>Code</td>
-<td>one fixed point</td>
-<td>a random draw from that bell curve</td>
-</tr>
-<tr>
-<td>Decoder</td>
-<td><strong>deterministic</strong>: gives one reconstruction</td>
-<td>gives a <strong>distribution</strong> over possible outputs</td>
-</tr>
-<tr>
-<td>Loss</td>
-<td>only <strong>reconstruction error</strong></td>
-<td><strong>ELBO</strong> = reconstruction minus <strong>KL</strong> to
-the prior</td>
-</tr>
-<tr>
-<td>Generative?</td>
-<td>no</td>
-<td>yes</td>
-</tr>
-</tbody>
-</table>
+<p><strong>Part 2: How the encoder is different</strong></p>
 <ul>
-<li><strong>Encoder.</strong> An AE encoder gives one code, always the
-same for the same input. A VAE encoder gives the <strong>mean</strong>
-and <strong>variance</strong> of a Gaussian, and the code is then
-<strong>sampled</strong> from it.</li>
-<li><strong>Sampling with the reparametrization trick.</strong> The VAE
-draws the code as <span class="math inline">\(\mathbf{z} =
-\boldsymbol{\mu} + \boldsymbol{\sigma}\boldsymbol{\epsilon}\)</span>. In
-words: code = mean + spread × a random number <span class="math inline">\(\epsilon\)</span> drawn from the standard bell
-curve. This lets gradients flow through the random step.</li>
-<li><strong>Decoder.</strong> An AE decoder outputs one reconstruction.
-A VAE decoder models a <strong>distribution</strong> over possible
-outputs given the code (written <span class="math inline">\(p_\theta(\mathbf{x} \mid \mathbf{z})\)</span>:
-“how likely is output x, given code z”).</li>
-<li><strong>Loss.</strong> The AE only minimises the
-<strong>reconstruction error</strong>: how far the copy is from the
-original (the sum of squared differences). The VAE maximises the
-<strong>ELBO</strong> = reconstruction term − <strong>KL
-term</strong>.</li>
-<li><strong>What the KL term does.</strong> It pulls each input’s bell
-curve towards the <strong>prior</strong>, the standard bell curve <span class="math inline">\(\mathcal{N}(\mathbf{0}, I)\)</span>. This
-<strong>regularises</strong> the latent space: it becomes smooth and
-close to a standard Gaussian, with no empty gaps.</li>
+<li><strong>AE encoder is deterministic</strong> = same input, always
+the exact same code. The friend writes the very same note every
+time.</li>
+<li><strong>VAE encoder is probabilistic</strong> = it gives a range of
+possible codes, not one. It outputs two numbers per code slot.</li>
+<li><strong>Mean</strong> = the centre of that range. Where the note
+“usually” is.</li>
+<li><strong>Variance</strong> = how wide the range is. How far the note
+may wander from the centre.</li>
+<li><strong>Gaussian</strong> = the bell-curve shape that this range
+has. The mean and variance fully describe it.</li>
+<li><strong>Sampling</strong> = picking one code at random from that
+bell curve. The VAE does this before passing the code on.</li>
+<li><strong>Reparametrization trick</strong> = a clever way to do the
+random pick. First draw a plain random number. Then compute: code = mean
++ spread × that random number. This keeps training working through the
+random step.</li>
 </ul>
-<p><strong>Which one is generative, and how</strong></p>
+<p><strong>Part 3: How the decoder is different</strong></p>
 <ul>
-<li><strong>The VAE is the generative model.</strong></li>
-<li><strong>How to make new data:</strong>
+<li><strong>AE decoder</strong> = gives one rebuilt copy. One note in,
+one fixed story out.</li>
+<li><strong>VAE decoder</strong> = gives a range of possible outputs for
+a given code. It says “how likely is each possible story, given this
+note”. So the same note can give slightly different stories.</li>
+</ul>
+<p><strong>Part 4: How the training goal (loss) is
+different</strong></p>
+<ul>
+<li><strong>Loss</strong> = the score of how badly the model is doing.
+Training tries to make it small.</li>
+<li><strong>Reconstruction error</strong> = how far the copy is from the
+original. It’s the sum of the squared differences. The AE trains on this
+alone.</li>
+<li><strong>ELBO</strong> = the VAE’s training goal. It is a
+reconstruction part minus a KL part. Training makes it as large as
+possible.</li>
+<li><strong>KL term (KL divergence)</strong> = a number for how
+different two bell curves are. It is zero when they match exactly.</li>
+<li><strong>What the KL term does</strong> = an extra rule during
+training. It pulls each input’s bell curve towards one standard bell
+curve.</li>
+<li><strong>Prior</strong> = that standard bell curve, centred at zero
+with a spread of one. It’s the shape we want all codes to follow.</li>
+<li><strong>Regularise</strong> = keep tidy. The KL rule keeps the code
+space smooth and round, with no empty gaps. All the notes end up in one
+neat pile.</li>
+</ul>
+<p><strong>Part 5: Which model is generative, and how</strong></p>
+<ul>
+<li><strong>Generative model</strong> = a model that can create new data
+that looks like the training data.</li>
+<li><strong>The VAE is the generative one.</strong> The plain AE is
+not.</li>
+<li><strong>How to make something new:</strong>
 <ol type="1">
 <li>Throw away the encoder.</li>
-<li>Draw a random code from the prior: <span class="math inline">\(\mathbf{z} \sim \mathcal{N}(\mathbf{0},
-I)\)</span> (“pick a random point from the standard bell curve”).</li>
-<li>Pass it through the trained decoder.</li>
-<li>Sample from (or take the mean of) the decoder’s output to get a new
-data point, e.g. a new face that looks like the training faces.</li>
+<li>Pick a random code from the prior, the standard bell curve.</li>
+<li>Pass that code through the trained decoder.</li>
+<li>Take a random pick from (or the middle of) the decoder’s output. You
+get a new data point, for example a new face that looks like the
+training faces.</li>
 </ol></li>
-<li><strong>Why this works.</strong> The KL term trained the codes to
-fill exactly the region of the standard bell curve. So any random point
-you pick there decodes to something realistic.</li>
-<li><strong>What a plain AE is used for instead.</strong> Compression,
-feature extraction, denoising and anomaly detection. After training we
-often keep only the encoder.</li>
+<li><strong>Why this works</strong> = the KL rule trained the codes to
+fill exactly the standard bell curve. So any random point there decodes
+to something realistic. Any random note from the neat pile gives a
+sensible story.</li>
+<li><strong>What a plain AE is used for instead</strong> = squeezing
+data smaller (compression), pulling out useful features, cleaning noisy
+data (denoising) and spotting odd cases (anomaly detection). After
+training we often keep only the encoder.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Similarities: encoder → latent code, decoder → reconstruction,
-trained jointly (≈2 pts).</li>
-<li>Encoder difference: AE gives one fixed code; VAE gives mean and
-variance of a Gaussian, then samples (reparametrization trick) (≈2
+<li>Similarities: encoder makes a short code, decoder rebuilds the
+input, both trained together (≈2 pts).</li>
+<li>Encoder difference: AE gives one fixed code. VAE gives a mean and
+variance of a bell curve, then picks a code at random (reparametrization
+trick) (≈2 pts).</li>
+<li>Decoder difference: AE gives one rebuilt copy. VAE gives a range of
+possible outputs for the code (≈1 pt).</li>
+<li>Loss difference: AE uses only reconstruction error. VAE uses the
+ELBO: reconstruction minus a KL term that pulls codes to the prior (≈2
 pts).</li>
-<li>Decoder difference: AE gives one reconstruction; VAE gives a
-distribution <span class="math inline">\(p_\theta(\mathbf{x} \mid
-\mathbf{z})\)</span> (≈1 pt).</li>
-<li>Loss difference: AE = reconstruction error only; VAE = ELBO =
-reconstruction − KL to the prior (≈2 pts).</li>
 <li>The VAE is the generative one (≈1 pt).</li>
-<li>How: sample <span class="math inline">\(\mathbf{z} \sim
-\mathcal{N}(\mathbf{0}, I)\)</span> → decoder → new x (≈2 pts).</li>
+<li>How: pick a random code from the standard bell curve, run it through
+the decoder, get a new data point (≈2 pts).</li>
+<li>Extra, shows understanding: why it works (the KL term shaped the
+code space).</li>
+<li>Extra, shows understanding: what a plain AE is used for
+(compression, features, denoising, anomaly detection).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
+<p><strong>If you want to write it more formally</strong></p>
 <ul>
-<li>Say <em>why</em> sampling from the prior works: the KL term shaped
-the latent space.</li>
-<li>Say <em>what a plain AE is used for instead</em> (compression,
-features, denoising, anomaly detection). Both show understanding, not
-just recall.</li>
+<li><span class="math inline">\(\mathbf{z} = \boldsymbol{\mu} +
+\boldsymbol{\sigma}\boldsymbol{\epsilon}\)</span>, with <span class="math inline">\(\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0},
+I)\)</span>. In words: code = mean + spread × a plain random
+number.</li>
+<li><span class="math inline">\(\text{ELBO} = \text{reconstruction} -
+\mathrm{KL}\big(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\,
+\mathcal{N}(\mathbf{0}, I)\big)\)</span>; decoder <span class="math inline">\(p_\theta(\mathbf{x} \mid \mathbf{z})\)</span>. In
+words: rebuild well, but keep each input’s bell curve close to the
+standard one.</li>
+<li>Generate: <span class="math inline">\(\mathbf{z} \sim
+\mathcal{N}(\mathbf{0}, I) \rightarrow\)</span> decoder <span class="math inline">\(\rightarrow\)</span> new <span class="math inline">\(\mathbf{x}\)</span>. In words: random code in, new
+data out.</li>
 </ul>
 <p><strong>Common traps</strong></p>
 <ul>
 <li>Describing only one model, or only the encoder.</li>
-<li>Saying “the AE is generative because it has a decoder”. Without a
-regularised latent space, a random code fed to an AE decoder usually
-gives nonsense (this last point is general knowledge, not stated in the
-course files).</li>
+<li>Saying “the AE is generative because it has a decoder”. Wrong.
+Without the KL tidying rule, a random code fed to an AE decoder usually
+gives nonsense (general knowledge, not stated in the course files).</li>
 <li>Forgetting the “how” part of the last question.</li>
 </ul>
 <p><em>Source: autoencoders.pdf p.4–14, p.19, p.22–30, p.32–44;
@@ -5312,164 +5278,155 @@ p.5–7.</em></p>
 <p><strong>Official solution:</strong> none provided.</p>
 <p><strong>Question.</strong> Describe the process of training a neural
 network with stochastic gradient descent.</p>
-<p><strong>What it’s really testing.</strong> The full training loop in
-the right order, with the update rule and the role of backpropagation
-and hyperparameters. Course topic: Week 3, Gradient descent and
-backpropagation (plus Week 4 for validation/early stopping).</p>
-<p><strong>What the words mean (from zero)</strong></p>
-<div class="callout note">
-<ul>
-<li><strong>Parameters</strong> (<span class="math inline">\(\theta\)</span>, “theta”): all the weights and
-biases of the network, i.e. the adjustable numbers inside it. Training
-means finding good values for them.</li>
-<li><strong>Loss (cost) function</strong> (<span class="math inline">\(J(\theta)\)</span>, “the loss for parameters
-theta”): one number that says how wrong the predictions are. Lower is
-better. It comes from maximum likelihood; examples are cross-entropy
-(for classification) and mean squared error, MSE (for predicting
-numbers).</li>
-<li><strong>Forward pass</strong>: push the input through the layers,
-one after another, to get the prediction (<span class="math inline">\(\hat y\)</span>, “y-hat”).</li>
-<li><strong>Gradient</strong> (<span class="math inline">\(\nabla
-J(\theta)\)</span>): for each parameter, the slope of the loss. It
-points “uphill”, towards a bigger loss. So we step the other way.</li>
-<li><strong>Backpropagation</strong>: the method that computes all these
-slopes at once, using the chain rule, working backwards from the output
-layer to the first layer.</li>
-<li><strong>Learning rate</strong> (<span class="math inline">\(\epsilon\)</span>, “epsilon”): how big each step
-is.</li>
-<li><strong>SGD (stochastic gradient descent)</strong>: update the
-parameters using the slope from <strong>one example</strong> or a
-<strong>small random group (mini-batch)</strong>, not from the whole
-dataset. Like tasting a spoonful of soup instead of the whole pot before
-adjusting the salt.</li>
-<li><strong>Epoch</strong>: one full pass through all the training
-data.</li>
-<li><strong>Convergence</strong>: the point where the slopes are tiny
-and the parameters hardly change any more.</li>
-<li><strong>Validation set / early stopping</strong>: data held back to
-check how the model does on unseen examples. Stop training when the loss
-on this data stops getting better.</li>
-<li><strong>Layer formula</strong> <span class="math inline">\(\mathbf{z}^{(l)} =
-h^{(l)}(W^{(l)}\mathbf{z}^{(l-1)} + \mathbf{b}^{(l)})\)</span>: layer
-<span class="math inline">\(l\)</span> takes the previous layer’s
-outputs (<span class="math inline">\(\mathbf{z}^{(l-1)}\)</span>),
-multiplies them by its weights (<span class="math inline">\(W^{(l)}\)</span>), adds its biases (<span class="math inline">\(\mathbf{b}^{(l)}\)</span>), then applies its
-activation function (<span class="math inline">\(h^{(l)}\)</span>).</li>
-<li><strong>Momentum</strong> (<span class="math inline">\(\mu\)</span>,
-“mu”): each step also keeps a share <span class="math inline">\(\mu\)</span> of the previous step, like a rolling
-ball that keeps some of its speed.</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> Explain, step by step and in the
+right order, how a network learns by making many small fixes to its
+numbers.</p>
+<p><strong>The big picture (everyday example)</strong></p>
+<p>Imagine you are on a hill in thick fog. You want to reach the lowest
+point in the valley. You cannot see the valley, so you feel the slope
+under your feet. Then you take a small step downhill. You do this again
+and again. Training a network works the same way: the “height” is how
+wrong the network is, and each step makes it a little less wrong.</p>
 <p><strong>The answer, explained simply</strong></p>
 <p><strong>The goal</strong></p>
 <ul>
-<li><strong>Minimise a loss over the parameters.</strong> Training means
-finding the weights and biases (<span class="math inline">\(\theta\)</span>) that make the loss <span class="math inline">\(J(\theta)\)</span> as small as possible. The total
-loss is the sum of the losses on each example: <span class="math inline">\(J(\theta) = \sum_n J_n(\theta)\)</span>, where
-<span class="math inline">\(J_n\)</span> is the loss on example number
-<span class="math inline">\(n\)</span>.</li>
-<li><strong>No closed-form solution.</strong> There is no formula that
-gives the best weights directly. So we improve them step by step. SGD is
-that step-by-step method.</li>
+<li><strong>Parameters</strong> = the adjustable numbers inside the
+network. These are the weights and biases. Training means finding good
+values for them. In the fog example, they are your position on the
+hill.</li>
+<li><strong>Loss (cost) function</strong> = one number that says how
+wrong the predictions are. Lower is better. It is the height of the hill
+where you stand.</li>
+<li><strong>Where the loss comes from</strong> = it comes from maximum
+likelihood. Use <strong>cross-entropy</strong> for sorting into classes.
+Use <strong>mean squared error (MSE)</strong> for predicting
+numbers.</li>
+<li><strong>Total loss</strong> = the losses on all the single examples,
+added up.</li>
+<li><strong>Minimise the loss</strong> = find the weights and biases
+that make the loss as small as possible. That is the bottom of the
+valley.</li>
+<li><strong>No closed-form solution</strong> = there is no single
+formula that gives the best weights directly. You cannot see the valley
+through the fog. So we improve the weights step by step. SGD is that
+step-by-step method.</li>
 </ul>
 <p><strong>The steps, in order</strong></p>
 <ol type="1">
-<li><strong>Set up.</strong> Choose the architecture (how many layers
-and units, which activation functions, which output units), the loss
-function, the <strong>learning rate</strong> <span class="math inline">\(\epsilon\)</span>, the <strong>mini-batch
+<li><strong>Set up</strong> = make your choices before you start. Pick
+the architecture (the network’s design): how many layers and units,
+which activation functions, which output units. Also pick the loss
+function, the <strong>learning rate</strong>, the <strong>mini-batch
 size</strong> and the <strong>number of epochs</strong>.</li>
-<li><strong>Initialise the weights randomly</strong> (e.g. small random
-values from a Gaussian, i.e. bell-curve, distribution). Random starts
-<strong>break the symmetry</strong>: if all hidden units started the
-same, they would all learn the same thing. Alternative: start from a
-<strong>pre-trained model</strong> (transfer learning).</li>
-<li><strong>Shuffle and split</strong> the training data into small
-random <strong>mini-batches</strong>. In pure SGD a batch is just one
-example.</li>
-<li><strong>Forward pass.</strong> Feed one mini-batch through the
-network, layer by layer, using <span class="math inline">\(\mathbf{z}^{(l)} =
-h^{(l)}(W^{(l)}\mathbf{z}^{(l-1)} + \mathbf{b}^{(l)})\)</span>, to get
-the predictions <span class="math inline">\(\hat y\)</span>.</li>
-<li><strong>Loss.</strong> Compare the predictions <span class="math inline">\(\hat y\)</span> with the true labels <span class="math inline">\(y\)</span> and compute the loss for this
-mini-batch.</li>
-<li><strong>Backward pass (backpropagation).</strong> Use the chain
-rule, going <strong>from the output layer back to the first
-layer</strong>, to get the slope (gradient) of the mini-batch loss for
-<strong>every</strong> parameter.</li>
-<li><strong>Update.</strong> Move each parameter a small step
-<strong>against</strong> its slope, i.e. downhill: <span class="math inline">\(\theta \leftarrow \theta - \epsilon\,\nabla_\theta
-J_{\text{batch}}(\theta)\)</span>. In words: new parameters = old
-parameters minus (learning rate times the slope of the mini-batch loss).
-This is the key formula.</li>
-<li><strong>Repeat</strong> steps 4–7 for every mini-batch. One pass
-through all mini-batches is <strong>one epoch</strong>. Then reshuffle
+<li><strong>Initialise the weights randomly</strong> = start with small
+random numbers. They are drawn from a bell-shaped curve (a Gaussian).
+This <strong>breaks the symmetry</strong>. If all hidden units started
+the same, they would all learn the same thing. Another option: start
+from a <strong>pre-trained model</strong> (transfer learning).</li>
+<li><strong>Shuffle and split into mini-batches</strong> = mix the
+training data and cut it into small random groups. In pure SGD, a group
+is just one example. This is the “stochastic” (random) part.</li>
+<li><strong>Forward pass</strong> = push one mini-batch through the
+network, layer by layer, to get predictions. Each layer takes the last
+layer’s outputs. It multiplies them by its weights and adds its biases.
+Then it applies its activation function.</li>
+<li><strong>Compute the loss</strong> = compare the predictions with the
+true answers. This gives the loss for this mini-batch. It tells you how
+high up the hill you are.</li>
+<li><strong>Backward pass (backpropagation)</strong> = the method that
+finds the <strong>gradient</strong>. The gradient is the slope of the
+loss for <strong>every</strong> weight and bias. It points uphill,
+towards a bigger loss. Backpropagation uses the <strong>chain
+rule</strong> and works <strong>from the output layer back to the first
+layer</strong>. This is feeling the slope under your feet.</li>
+<li><strong>Update</strong> = move each weight a small step
+<strong>against</strong> its slope, so downhill. New weight = old weight
+minus (learning rate times slope). This is the key rule.</li>
+<li><strong>Repeat</strong> = do steps 4 to 7 for every mini-batch. One
+pass through all the data is <strong>one epoch</strong>. Then reshuffle
 and do many more epochs.</li>
-<li><strong>Stop</strong> when training has <strong>converged</strong>
-(slopes near zero, loss no longer falling). Better: use <strong>early
-stopping</strong>. Check the <strong>validation loss</strong> after each
-epoch and keep the parameters that gave the <strong>lowest validation
-loss</strong>.</li>
+<li><strong>Stop</strong> = stop when training has
+<strong>converged</strong>. That means the slopes are tiny and the
+weights hardly change. The ground feels flat. Better: use <strong>early
+stopping</strong>. Keep some data aside as a <strong>validation
+set</strong> (unseen examples for checking). Check the
+<strong>validation loss</strong> after each epoch. Keep the weights that
+gave the <strong>lowest validation loss</strong>.</li>
 </ol>
-<p>Keep two ideas apart: <strong>backpropagation computes the
-slopes</strong>; <strong>SGD uses them to update</strong> the
-parameters.</p>
+<p><strong>Keep two ideas apart</strong></p>
+<ul>
+<li><strong>Backpropagation</strong> = computes the slopes. It is
+feeling the ground.</li>
+<li><strong>SGD</strong> = uses those slopes to update the weights. It
+is taking the step.</li>
+</ul>
 <p><strong>SGD compared with full-batch gradient descent</strong></p>
 <ul>
-<li><strong>Full-batch gradient descent</strong> uses the <strong>whole
-dataset</strong> for every single update. Accurate, but each step is
-expensive.</li>
-<li><strong>SGD</strong> makes <strong>many cheap, noisy
-updates</strong> per epoch. So it makes progress quickly on large
-datasets.</li>
-<li>The noise may also help it get past poor flat regions (general
-knowledge, not in course files).</li>
-<li>Downside: the path is <strong>noisy</strong>, and reaching the
-<strong>global minimum</strong> (the very best point) is <strong>not
-guaranteed</strong>.</li>
+<li><strong>Full-batch gradient descent</strong> = uses the
+<strong>whole dataset</strong> for every single step. It is accurate,
+but each step is expensive. Like surveying the whole hill before each
+step.</li>
+<li><strong>SGD</strong> = makes <strong>many cheap, noisy
+steps</strong> per epoch. It only checks a small patch of ground each
+time. So it makes progress fast on big datasets.</li>
+<li><strong>The noise can help</strong> = the wobbly steps may help it
+get past poor flat areas (general knowledge, not in course files).</li>
+<li><strong>Downside</strong> = the path is <strong>noisy</strong>.
+Reaching the <strong>global minimum</strong> (the very lowest point) is
+<strong>not guaranteed</strong>.</li>
 </ul>
 <p><strong>Hyperparameters and improvements</strong></p>
 <ul>
-<li><strong>The learning rate is critical.</strong> Too large: training
-jumps around (oscillates) or blows up (diverges). Too small: training is
-very slow.</li>
-<li><strong>Fixes:</strong> <strong>learning-rate schedules</strong>
-(change the step size during training), <strong>momentum</strong>, and
-<strong>adaptive methods such as Adam</strong>.</li>
-<li><strong>Momentum formula:</strong> <span class="math inline">\(\Delta\theta^{(\tau)} = -\epsilon\nabla J +
-\mu\Delta\theta^{(\tau-1)}\)</span>. In words: this step (<span class="math inline">\(\Delta\theta^{(\tau)}\)</span>, the change at step
-<span class="math inline">\(\tau\)</span>) = the usual downhill step
-(<span class="math inline">\(-\epsilon\nabla J\)</span>) plus a share
-<span class="math inline">\(\mu\)</span> of the previous step (<span class="math inline">\(\Delta\theta^{(\tau-1)}\)</span>). Often <span class="math inline">\(\mu = 0.9\)</span>.</li>
+<li><strong>Learning rate</strong> = how big each step is. It is
+critical. Too large: training jumps around (oscillates) or blows up
+(diverges). You leap over the valley. Too small: training is very slow.
+You shuffle forward in tiny steps.</li>
+<li><strong>Learning-rate schedules</strong> = change the step size
+during training.</li>
+<li><strong>Momentum</strong> = each step also keeps a share of the
+previous step. Like a rolling ball that keeps some of its speed. The
+share is often 0.9.</li>
+<li><strong>Adaptive methods such as Adam</strong> = methods that adjust
+the step size by themselves.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Goal: minimise a loss <span class="math inline">\(J(\theta)\)</span>
-over the parameters <span class="math inline">\(\theta\)</span> (≈1
-pt).</li>
-<li>Random initialisation; shuffle into mini-batches (≈1.5 pts).</li>
-<li>Forward pass, then compute the loss (≈1.5 pts).</li>
-<li>Backpropagation computes the gradient, from output back to input
-(≈1.5 pts).</li>
-<li>Update rule <span class="math inline">\(\theta \leftarrow \theta -
-\epsilon\nabla J\)</span>, with the learning rate named (≈2 pts).</li>
-<li>Repeat over epochs; stop at convergence or with early stopping (≈1.5
+<li>Goal: make the loss as small as possible by changing the weights and
+biases (≈1 pt).</li>
+<li>Start with random weights; shuffle the data into mini-batches (≈1.5
 pts).</li>
-<li>SGD vs full-batch, learning-rate too big/too small, momentum or Adam
-(≈1 pt).</li>
+<li>Forward pass, then compute the loss (≈1.5 pts).</li>
+<li>Backpropagation finds the slopes, from the output back to the input
+(≈1.5 pts).</li>
+<li>Update rule: new weight = old weight minus learning rate times
+slope; name the learning rate (≈2 pts).</li>
+<li>Repeat over many epochs; stop when it settles, or use early stopping
+(≈1.5 pts).</li>
+<li>SGD vs full-batch; learning rate too big or too small; momentum or
+Adam (≈1 pt).</li>
 </ol>
-<p><strong>Beyond the minimum</strong></p>
+<p><strong>If you want to write it more formally</strong></p>
 <ul>
-<li>Keep “backpropagation = computing the slopes” separate from “SGD =
-using them to update”, exactly as the course does.</li>
-<li>Adding early stopping, the SGD vs full-batch trade-off and
-learning-rate tuning turns a recipe into a discussion.</li>
+<li>Update rule: <span class="math inline">\(\theta \leftarrow \theta -
+\epsilon\,\nabla_\theta J_{\text{batch}}(\theta)\)</span>, with total
+loss <span class="math inline">\(J(\theta) = \sum_n
+J_n(\theta)\)</span>. In words: new weights = old weights minus learning
+rate times the slope of the mini-batch loss; the total loss is the sum
+over examples.</li>
+<li>Layer: <span class="math inline">\(\mathbf{z}^{(l)} =
+h^{(l)}(W^{(l)}\mathbf{z}^{(l-1)} + \mathbf{b}^{(l)})\)</span>. In
+words: each layer multiplies the last layer’s outputs by weights, adds
+biases, then applies its activation.</li>
+<li>Momentum: <span class="math inline">\(\Delta\theta^{(\tau)} =
+-\epsilon\nabla J + \mu\Delta\theta^{(\tau-1)}\)</span>, often <span class="math inline">\(\mu = 0.9\)</span>. In words: this step = the
+usual downhill step plus a share of the previous step.</li>
 </ul>
 <p><strong>Common traps</strong></p>
 <ul>
-<li>Mixing up backpropagation (computing the slopes) with the update
-step.</li>
-<li>Describing full-batch gradient descent (“compute the gradient on the
-whole dataset”) and calling it SGD.</li>
+<li>Mixing up backpropagation (finding the slopes) with the update
+(taking the step).</li>
+<li>Describing full-batch gradient descent (slope from the whole
+dataset) and calling it SGD.</li>
 <li>Forgetting the update rule or the learning rate.</li>
 </ul>
 <p><em>Source: gradient-descent.pdf p.4–9, p.12–24; backpropagation.pdf
@@ -8635,159 +8592,170 @@ CNNs for object detection</h2>
 <p><strong>Question.</strong> Describe the use of CNNs for the task of
 <strong>object detection</strong>. Focus on the type of output units,
 loss functions, training data, and performance metrics.</p>
-<p><strong>What it’s really testing.</strong> Whether you can design a
-detection CNN. You must cover <strong>all four</strong> requested
-aspects as separate parts, using the course’s two-head model (a class
-head plus a box head). Course topic: Week 6, CNN applications (and Lab
-6.2).</p>
-<div class="callout plain">
-<p><strong>What the words mean (from zero)</strong></p>
-<ul>
-<li><strong>Object detection</strong>: finding <em>what</em> objects are
-in a picture <em>and where</em> they are. Classification only says
-“what”; detection also draws a box around it.</li>
-<li><strong>Bounding box</strong>: the rectangle around an object. It is
-described by 4 numbers: the centre point (x and y), the width and the
-height. These are often scaled to lie between 0 and 1.</li>
-<li><strong>Output unit</strong>: one node in the last layer. Each one
-produces one number of the answer.</li>
-<li><strong>Softmax</strong>: turns several raw scores into
-probabilities that add up to 1 (for example 0.7 cat, 0.2 dog, 0.1
-car).</li>
-<li><strong>Linear output</strong>: passes the number through unchanged.
-Good for coordinates, which can be any number.</li>
-<li><strong>Loss function</strong>: one number that says how wrong the
-model is. Training tries to make it small.</li>
-<li><strong>Cross-entropy</strong>: the loss for class probabilities. It
-is small when the model gives the true class a high probability.</li>
-<li><strong>Sum of squares / MSE</strong>: the loss for numbers. Take
-(prediction minus truth), square it, and average.</li>
-<li><strong>Ground truth</strong>: the correct answer, marked by
-humans.</li>
-<li><strong>IoU (Intersection over Union)</strong>: how much the
-predicted box and the true box overlap. Overlap area divided by the
-total area the two boxes cover together. 1 = perfect match, 0 = no
-overlap.</li>
-</ul>
-</div>
+<p><strong>In one sentence:</strong> How do you build and train a
+picture-reading network that says <em>what</em> is in a photo <em>and
+where</em> it is? Answer in four parts: outputs, loss, data, and
+scoring.</p>
+<p><strong>The big picture (everyday example):</strong></p>
+<p>Imagine scanning a photo with a small magnifying glass.</p>
+<p>You slide it around and spot edges, shapes and patterns.</p>
+<p>Then you pass what you saw to two helpers.</p>
+<p>Helper 1 names the object: “that’s a banana”.</p>
+<p>Helper 2 measures where it is and draws a rectangle around it.</p>
+<p>The whole answer is about these two helpers: what they say, how they
+learn, what they study, and how we grade them.</p>
 <p><strong>The answer, explained simply</strong></p>
 <p><strong>What object detection is (opening sentence)</strong></p>
 <ul>
-<li><strong>Classify + localise.</strong> Object detection means finding
-objects in an image, saying what they are, and marking where they are
-with a <strong>bounding box</strong> (4 numbers: centre x, centre y,
-width, height).</li>
-<li><strong>Two-head CNN.</strong> The CNN first uses convolution and
-pooling layers to pick out features. Then fully connected layers lead to
-<strong>two output heads</strong>: one says <em>what</em>, one says
-<em>where</em>. Like one pair of eyes feeding two assistants: one names
-the object, the other measures its position.</li>
+<li><strong>Object detection</strong> = saying <em>what</em> is in the
+picture <em>and where</em> it is. Plain classification only says “what”.
+Detection also draws a box.</li>
+<li><strong>Bounding box</strong> = the rectangle around the object. It
+is just 4 numbers: centre left-right, centre up-down, width, height.
+These are often scaled to sit between 0 and 1.</li>
+<li><strong>Two-head CNN</strong> = one shared network that splits into
+two outputs at the end. First come <strong>convolution and pooling
+layers</strong>. They are the magnifying glass that spots edges and
+shapes. Pooling shrinks the picture and keeps the strongest signals.
+Then <strong>fully connected layers</strong> lead to two “heads”: one
+says <em>what</em>, one says <em>where</em>. These are our two
+helpers.</li>
 </ul>
 <p><strong>(1) Output units</strong></p>
 <ul>
-<li><strong>Class head: C softmax units.</strong> One unit per class,
-often with an extra “background / no object” class. Softmax turns the
-scores into probabilities that add up to 1, so each unit gives
-“probability that the object is class i”.</li>
-<li><strong>Box head: 4 linear units.</strong> One for each box number
-(centre x, centre y, width, height). Linear, because coordinates are
-ordinary real numbers, not probabilities.</li>
-<li><strong>Sigmoid as an alternative.</strong> If the coordinates are
-scaled to lie between 0 and 1, sigmoid units (which always output a
-number between 0 and 1) can be used. Lab 6.2 showed this keeps the box
-valid and trains faster.</li>
-<li><strong>Functional API.</strong> Both heads share the same
-convolutional “body”. A model with two outputs needs Keras’s
-<strong>functional API</strong> (the simple Sequential model cannot do
-it).</li>
+<li><strong>Output unit</strong> = one node in the last layer. Each one
+gives one number of the answer.</li>
+<li><strong>Class head: C softmax units</strong> = one unit per type of
+object (C = number of types). Often there is one extra type: “background
+/ no object”. <strong>Softmax</strong> turns the raw scores into chances
+that add up to 1. For example: 0.7 cat, 0.2 dog, 0.1 car. So each unit
+says “chance it is this type”. This is Helper 1.</li>
+<li><strong>Box head: 4 linear units</strong> = one unit for each box
+number. <strong>Linear</strong> means the number comes out as it is,
+with no squeezing. That suits box positions, which are ordinary numbers,
+not chances. This is Helper 2.</li>
+<li><strong>Sigmoid units</strong> = an alternative for the box head. A
+sigmoid always gives a number between 0 and 1. If the box numbers are
+scaled to 0–1, this fits well. Lab 6.2 showed it keeps the box sensible
+and trains faster.</li>
+<li><strong>Shared body + functional API</strong> = both heads use the
+same magnifying-glass part. A network with two outputs needs Keras’s
+<strong>functional API</strong>. That is the flexible way of building
+models in Keras. The simple <strong>Sequential</strong> model cannot
+have two outputs.</li>
 </ul>
 <p><strong>(2) Loss functions</strong></p>
 <ul>
-<li><strong>Multi-task loss.</strong> Add the two losses together: <span class="math inline">\(L = L_{\text{class}} +
-\lambda\,L_{\text{box}}\)</span>. In words: total loss = class loss + (a
-weight λ) × box loss.</li>
-<li><strong>Class loss = (categorical) cross-entropy.</strong> Formula
-<span class="math inline">\(-\sum_k y_k \ln \hat y_k\)</span>: for each
-class k, multiply the true label <span class="math inline">\(y_k\)</span> (1 for the right class, 0 otherwise)
-by the log of the predicted probability <span class="math inline">\(\hat
-y_k\)</span>, add up, and flip the sign. In practice it is just “minus
-the log of the probability given to the right class”, so it is small
-when that probability is high.</li>
-<li><strong>Box loss = sum of squares / MSE.</strong> Compare the 4
-predicted box numbers with the 4 true ones: square the differences and
-add them up (or average).</li>
-<li><strong>λ (lambda) is a hyperparameter.</strong> It is a setting you
-choose that decides how much the box task counts compared with the class
-task.</li>
-<li><strong>Trained together.</strong> Both heads learn at the same time
-by backpropagation on the summed loss.</li>
+<li><strong>Loss function</strong> = one number that says how wrong the
+model is. Training tries to make it small.</li>
+<li><strong>Multi-task loss</strong> = add the two helpers’ mistakes
+together. Total loss = class loss + (a weight, called lambda) × box
+loss.</li>
+<li><strong>Class loss = (categorical) cross-entropy</strong> = the
+mistake score for Helper 1. It is small when the model gives the right
+type a high chance. It is large when the right type gets a low
+chance.</li>
+<li><strong>Box loss = sum of squares / MSE</strong> = the mistake score
+for Helper 2. Take each of the 4 guessed box numbers. Subtract the true
+number. Square the gap. Add them up, or take the average (that average
+is MSE).</li>
+<li><strong>Lambda is a hyperparameter</strong> = a setting you choose
+yourself before training. It decides how much the box mistake counts
+compared with the naming mistake.</li>
+<li><strong>Trained together</strong> = both helpers learn at the same
+time. <strong>Backpropagation</strong> (the method that passes the blame
+for the mistake back through the network) works on the summed loss.</li>
 </ul>
 <p><strong>(3) Training data</strong></p>
 <ul>
-<li><strong>Annotated images.</strong> Each image needs its class
-label(s) <em>and</em> its true box coordinates (the ground truth).
-Example: the banana dataset in Lab 6.2, with columns
+<li><strong>Annotated images</strong> = pictures where humans marked the
+right answer. Each picture needs its object type <em>and</em> its true
+box. This correct answer is called the <strong>ground truth</strong>.
+Example: the banana dataset in Lab 6.2. Its columns are
 <code>img_name, x_min, y_min, x_max, y_max</code>.</li>
-<li><strong>Transfer learning.</strong> Marking boxes by hand is
-expensive. So in practice you start from a CNN already trained on
-ImageNet and fine-tune it on your images.</li>
-<li><strong>Data augmentation.</strong> Make extra training images by
-shifting, scaling or changing colours. Careful: the boxes must be moved
-and scaled together with the image.</li>
-<li><strong>Train / validation / test split.</strong> Split the data
-into these three sets.</li>
+<li><strong>Transfer learning</strong> = start from a network already
+trained on a huge photo set (ImageNet). Then <strong>fine-tune</strong>
+it, meaning train it a bit more on your own pictures. We do this because
+drawing boxes by hand is slow and costly.</li>
+<li><strong>Data augmentation</strong> = make extra training pictures by
+shifting, resizing or recolouring the ones you have. Careful: when you
+move or resize the picture, move and resize the box too.</li>
+<li><strong>Train / validation / test split</strong> = cut the data into
+three piles. One to learn from, one to tune settings, one for the final
+check.</li>
 </ul>
 <p><strong>(4) Performance metrics</strong></p>
 <ul>
-<li><strong>IoU for location.</strong> IoU = overlap area ÷ union area.
-A prediction usually counts as correct if <strong>IoU &gt;
-0.5</strong>.</li>
-<li><strong>IoU is for evaluation, not the loss.</strong> It is hard to
-optimise directly, so it is used only to judge the model.</li>
-<li><strong>Accuracy / log-likelihood for the class.</strong> How often
-the predicted class is right on the test set, or the log-likelihood
-(cross-entropy) of the true labels.</li>
-<li><strong>Precision, recall and mAP.</strong> With many objects per
-image, the usual summary is precision/recall over the detections and the
-mean Average Precision (mAP) <strong>(general knowledge, not in course
-files)</strong>.</li>
+<li><strong>IoU (Intersection over Union)</strong> = how well the
+guessed box overlaps the true box. Take the overlap area. Divide by the
+total area the two boxes cover together. 1 means a perfect match. 0
+means no overlap at all.</li>
+<li><strong>Correct if IoU &gt; 0.5</strong> = the usual rule for
+counting a box as a hit.</li>
+<li><strong>Small IoU example</strong> = the true box is 10 by 10. The
+guessed box is also 10 by 10, but shifted 5 pixels sideways. Overlap = 5
+× 10 = 50. Total covered = 100 + 100 − 50 = 150. IoU = 50 ÷ 150, about
+0.33. That is below 0.5, so it counts as a miss.</li>
+<li><strong>IoU is for grading, not for the loss</strong> = it is hard
+to train on directly. So it is only used to judge the finished
+model.</li>
+<li><strong>Accuracy / log-likelihood for the type</strong> = how often
+Helper 1 names the right type on the test pictures. Or the
+log-likelihood: a score for how much chance the model gave the true
+types (this is the cross-entropy again).</li>
+<li><strong>Precision, recall and mAP</strong> = the usual scores when a
+picture has many objects <strong>(general knowledge, not in course
+files)</strong>. Precision: of the boxes drawn, how many were right.
+Recall: of the real objects, how many were found. mAP (mean Average
+Precision) sums this up in one number.</li>
 </ul>
-<p><strong>Extension and limitation (more than one object)</strong></p>
+<p><strong>Limitation and extension (more than one object)</strong></p>
 <ul>
-<li><strong>One object only.</strong> The two-head design finds only
-<strong>one</strong> object per image.</li>
-<li><strong>Sliding windows.</strong> Slide a classifier across the
-image, patch by patch. Accurate, but very costly.</li>
-<li><strong>Region-based CNNs.</strong> Fast / Faster / Mask R-CNN first
-suggest candidate regions, then classify each one.</li>
+<li><strong>One object only</strong> = the two-head design finds just
+<strong>one</strong> object per picture. Two helpers, one answer
+each.</li>
+<li><strong>Sliding windows</strong> = slide a classifier across the
+picture, patch by patch, like moving the magnifying glass square by
+square. Accurate, but very slow and costly.</li>
+<li><strong>Region-based CNNs (Fast / Faster / Mask R-CNN)</strong> =
+first suggest likely spots where objects might be. Then name each
+spot.</li>
 </ul>
 <p><strong>Checklist: what a perfect answer must mention</strong></p>
 <ol type="1">
-<li>Definition: classify + localise with a bounding box of 4 numbers (≈1
-pt)</li>
-<li>Output units: C softmax (class) + 4 linear or sigmoid (box); shared
-body, functional API (≈2 pts)</li>
-<li>Loss: L = class cross-entropy + λ × box MSE / sum of squares; say
-what λ does (≈2.5 pts)</li>
-<li>Training data: images annotated with labels + boxes; transfer
-learning; augmentation (move boxes too); train/val/test (≈2 pts)</li>
-<li>Metrics: IoU (correct if &gt; 0.5), class accuracy / log-likelihood
-(≈2 pts)</li>
+<li>Definition: say what + where, with a box of 4 numbers (≈1 pt)</li>
+<li>Output units: C softmax units for the type, 4 linear or sigmoid
+units for the box; shared body; functional API (≈2 pts)</li>
+<li>Loss: type cross-entropy + lambda × box sum of squares / MSE; say
+what lambda does (≈2.5 pts)</li>
+<li>Training data: pictures marked with types + boxes; transfer
+learning; augmentation (move boxes too); train/validation/test (≈2
+pts)</li>
+<li>Metrics: IoU (hit if above 0.5); type accuracy / log-likelihood (≈2
+pts)</li>
 <li>More objects: sliding windows / R-CNN (≈0.5 pts)</li>
 </ol>
-<p><strong>Beyond the minimum.</strong></p>
+<p><strong>If you want to write it more formally:</strong></p>
 <ul>
-<li>A tiny IoU example: true box 10×10; predicted box also 10×10 but
-shifted 5 pixels sideways. Overlap = 5×10 = 50. Union = 100 + 100 − 50 =
-150. IoU = 50/150 ≈ 0.33. That is below 0.5, so it counts as a
-miss.</li>
+<li><span class="math inline">\(L = L_{\text{class}} +
+\lambda\,L_{\text{box}}\)</span>, with <span class="math inline">\(L_{\text{class}} = -\sum_k y_k \ln \hat
+y_k\)</span>. In words: total loss = naming loss + a chosen weight times
+box loss; the naming loss is minus the log of the chance given to the
+right type.</li>
+<li><span class="math inline">\(L_{\text{box}} = \sum_{j=1}^{4} (\hat
+b_j - b_j)^2\)</span>. In words: square the gap for each of the 4 box
+numbers and add them up.</li>
+<li><span class="math inline">\(\text{IoU} = \dfrac{\text{area of
+overlap}}{\text{area of union}}\)</span>, hit if <span class="math inline">\(\text{IoU} &gt; 0.5\)</span>. In words: shared
+area divided by total covered area.</li>
 </ul>
 <p><strong>Common traps.</strong></p>
 <ul>
-<li>Answering only “a CNN with softmax”. You must cover all four
-requested aspects.</li>
-<li>Using softmax for the box coordinates.</li>
-<li>Saying IoU is the training loss.</li>
+<li>Only saying “a CNN with softmax”. You must cover all four parts:
+outputs, loss, data, metrics.</li>
+<li>Using softmax for the box numbers. Box numbers are not chances, so
+use linear (or sigmoid).</li>
+<li>Saying IoU is the training loss. It is only used for grading.</li>
 </ul>
 <p><em>Source: cnns-applications.pdf p.6–10; Lab6-2.ipynb cells 6–11;
 Lab6-2 solution.ipynb cells 12–14; regularization.pdf p.38–40</em></p>
