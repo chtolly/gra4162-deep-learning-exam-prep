@@ -2587,40 +2587,71 @@ bottom row positions 2–3 of the patch):</p>
 &amp; 2\\ 4 &amp; 5 &amp; 3\\ 3 &amp; 5 &amp; 4
 \end{bmatrix}}\]</span></p>
 <p><strong>(b) Max pooling, <span class="math inline">\(m = 2\)</span>,
-<span class="math inline">\(s = 1\)</span>.</strong> Same size formula,
-now with <span class="math inline">\(n = 3\)</span> (the <span class="math inline">\(3\times3\)</span> result from (a)), <span class="math inline">\(k = m = 2\)</span> (the pooling window is <span class="math inline">\(2\times2\)</span>), <span class="math inline">\(p
-= 0\)</span>, <span class="math inline">\(s = 1\)</span>: <span class="math inline">\(\frac{3 + 0 - 2}{1} + 1 = 2\)</span>, so <span class="math inline">\(2 \times 2\)</span>. Windows (overlapping):</p>
+<span class="math inline">\(s = 1\)</span>.</strong></p>
+<p>This part works on the <strong><span class="math inline">\(3\times3\)</span> answer from (a)</strong>, not on
+the original image. Max pooling = slide a small box over that grid and,
+at each position, keep only the <strong>biggest</strong> number.</p>
+<ul>
+<li><span class="math inline">\(m = 2\)</span>: the box is <span class="math inline">\(2\times2\)</span>.</li>
+<li><span class="math inline">\(s = 1\)</span>: the box moves one step
+at a time (so the boxes overlap).</li>
+</ul>
+<p><strong>How big is the result?</strong> Same size formula as in (a),
+with <span class="math inline">\(n = 3\)</span> (the grid from (a) is
+<span class="math inline">\(3\times3\)</span>), <span class="math inline">\(k = m = 2\)</span> (box size), <span class="math inline">\(p = 0\)</span>, <span class="math inline">\(s =
+1\)</span>: <span class="math display">\[\frac{3 + 0 - 2}{1} + 1 = 2
+\quad\Rightarrow\quad 2\times2\]</span> (Check: a 2-wide box on a 3-wide
+grid fits at columns 1–2 and 2–3, so 2 places across, and 2 places
+down.)</p>
+<p><strong>The four boxes</strong>, on the grid <span class="math inline">\(\begin{bmatrix} 5 &amp; 4 &amp; 2\\ 4 &amp; 5
+&amp; 3\\ 3 &amp; 5 &amp; 4 \end{bmatrix}\)</span>:</p>
 <table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
 <tr>
-<th>Output cell</th>
-<th>Window values</th>
-<th>Max</th>
+<th>Box</th>
+<th>Position</th>
+<th>Numbers in the box</th>
+<th>Biggest</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><span class="math inline">\(P_{11}\)</span></td>
-<td><span class="math inline">\(\{5, 4, 4, 5\}\)</span></td>
+<td>rows 1–2, cols 1–2 (top-left)</td>
+<td><span class="math inline">\(\begin{bmatrix} 5 &amp; 4\\ 4 &amp;
+5\end{bmatrix}\)</span></td>
 <td>5</td>
 </tr>
 <tr>
 <td><span class="math inline">\(P_{12}\)</span></td>
-<td><span class="math inline">\(\{4, 2, 5, 3\}\)</span></td>
+<td>rows 1–2, cols 2–3 (one step right)</td>
+<td><span class="math inline">\(\begin{bmatrix} 4 &amp; 2\\ 5 &amp;
+3\end{bmatrix}\)</span></td>
 <td>5</td>
 </tr>
 <tr>
 <td><span class="math inline">\(P_{21}\)</span></td>
-<td><span class="math inline">\(\{4, 5, 3, 5\}\)</span></td>
+<td>rows 2–3, cols 1–2 (one row down, back to the left)</td>
+<td><span class="math inline">\(\begin{bmatrix} 4 &amp; 5\\ 3 &amp;
+5\end{bmatrix}\)</span></td>
 <td>5</td>
 </tr>
 <tr>
 <td><span class="math inline">\(P_{22}\)</span></td>
-<td><span class="math inline">\(\{5, 3, 5, 4\}\)</span></td>
+<td>rows 2–3, cols 2–3 (one step right)</td>
+<td><span class="math inline">\(\begin{bmatrix} 5 &amp; 3\\ 5 &amp;
+4\end{bmatrix}\)</span></td>
 <td>5</td>
 </tr>
 </tbody>
 </table>
+<p>Write each box’s biggest number in the same position as the box:</p>
 <p><span class="math display">\[\boxed{\text{MaxPool}(I * F) =
 \begin{bmatrix} 5 &amp; 5\\ 5 &amp; 5 \end{bmatrix}}\]</span></p>
 <p><strong>(c) Size with 3 input channels and 2 filters.</strong></p>
